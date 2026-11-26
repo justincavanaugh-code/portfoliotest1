@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>8-bit Jump Demo</title>
+<style>
+  body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  canvas { width: 1024px; max-width: 100vw; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="256" height="144"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// ---------- Constants ----------
+const W = 256, H = 144;
+const LEVEL_W = 480;      // level is wider than the screen, so the camera scrolls
+const GROUND = 112;       // y of the ground surface
+const GRAVITY = 0.25, JUMP_V = -4.8, SPEED = 1.6;
+
+// ---------- Pixel-art sprite (12x16), digits index into PALETTE ----------
+const PALETTE = [null, '#d82800', '#fc9838', '#6c3c00', '#0058f8'];
+const SPRITE_A = [
+  "....11111...", "...111111111", "...333223...", "..3232222...",
+  "..32332222..", "..33222223..", ".....2222...", "...11411....",
+  "..1114411...", ".111144441..", ".221444412..", ".222444422..",
+  "..44444444..", "..444..444..", ".333....333.", "3333....3333"
+];
+const SPRITE_B = SPRITE_A.slice(0, 13).concat(
+  ["...4444444..", "..33444433..", "..333..333.."]
+);
+
+function drawSprite(sprite, x, y, flip) {
+  for (let r = 0; r < sprite.length; r++) {
+    for (let c = 0; c < 12; c++) {
+      const color = PALETTE[+sprite[r][c] || 0];
+      if (!color) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x) + (flip ? 11 - c : c), Math.round(y) + r, 1, 1);
+    }
+  }
+}
+
+// ---------- Game state ----------
+const player = { x: 20, y: GROUND - 16, w: 12, h: 16, vx: 0, vy: 0, onGround: true, facing: 1 };
+const pipe = { x: 200, y: GROUND - 24, w: 24, h: 24 };
+const clouds = [[30, 20], [140, 34], [260, 16], [380, 30]];
+let camX = 0, frame = 0;
+
+// ---------- Input ----------
+const keys = {};
+let jumpPressed = false;
+addEventListener('keydown', e => {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(e.key)) e.preventDefault();
+  if (!keys[e.key] && [' ', 'ArrowUp', 'w', 'W'].includes(e.key)) jumpPressed = true;
+  keys[e.key] = true;
+});
+addEventListener('keyup', e => keys[e.key] = false);
+const left  = () => keys['ArrowLeft'] || keys['a'] || keys['A'];
+const right = () => keys['ArrowRight'] || keys['d'] || keys['D'];
+const jumpHeld = () => keys[' '] || keys['ArrowUp'] || keys['w'] || keys['W'];
+
+const overlap = (a, b) =>
+  a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+// ---------- Update ----------
+function update() {
+  const p = player;
+  p.vx = (right() ? SPEED : 0) - (left() ? SPEED : 0);
+  if (p.vx) p.facing = Math.sign(p.vx);
+
+  if (jumpPressed && p.onGround) { p.vy = JUMP_V; p.onGround = false; }
+  jumpPressed = false;
+  if (!jumpHeld() && p.vy < -2) p.vy = -2;   // release early = shorter hop
+  p.vy += GRAVITY;
+
+  // Horizontal move, then resolve against pipe
+  p.x += p.vx;
+  p.x = Math.max(0, Math.min(LEVEL_W - p.w, p.x));
+  if (overlap(p, pipe)) p.x = p.vx > 0 ? pipe.x - p.w : pipe.x + pipe.w;
+
+  // Vertical move, then resolve against pipe and ground
+  p.y += p.vy;
+  p.onGround = false;
+  if (overlap(p, pipe)) {
+    if (p.vy > 0) { p.y = pipe.y - p.h; p.onGround = true; }
+    else p.y = pipe.y + pipe.h;
+    p.vy = 0;
+  }
+  if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.onGround = true; }
+
+  // Camera follows the player, clamped to the level
+  camX = Math.max(0, Math.min(LEVEL_W - W, p.x + p.w / 2 - W / 2));
+  frame++;
+}
+
+// ---------- Draw ----------
+function draw() {
+  ctx.fillStyle = '#5c94fc'; ctx.fillRect(0, 0, W, H);          // sky
+
+  ctx.fillStyle = '#fff';                                        // clouds (parallax)
+  for (const [cx, cy] of clouds) {
+    const x = Math.round(cx - camX * 0.5);
+    ctx.fillRect(x + 4, cy, 16, 6); ctx.fillRect(x, cy + 4, 24, 6);
+  }
+
+  for (let x = -(Math.round(camX) % 16); x < W; x += 16) {       // ground tiles
+    ctx.fillStyle = '#c84c0c'; ctx.fillRect(x, GROUND, 16, H - GROUND);
+    ctx.fillStyle = '#6c1c00';
+    ctx.fillRect(x, GROUND, 16, 1); ctx.fillRect(x, GROUND + 8, 16, 1);
+    ctx.fillRect(x + 15, GROUND, 1, 8); ctx.fillRect(x + 7, GROUND + 8, 1, 8);
+  }
+
+  const px = Math.round(pipe.x - camX), py = pipe.y;             // pipe
+  ctx.fillStyle = '#00a800'; ctx.fillRect(px + 2, py + 8, 20, 16);
+  ctx.fillRect(px, py, 24, 8);
+  ctx.fillStyle = '#88f858'; ctx.fillRect(px + 3, py + 1, 3, 6); ctx.fillRect(px + 5, py + 9, 3, 15);
+  ctx.fillStyle = '#005800'; ctx.fillRect(px + 20, py + 9, 2, 15); ctx.fillRect(px + 21, py + 1, 3, 7);
+
+  const p = player;                                              // player
+  const walking = p.onGround && p.vx !== 0 && Math.floor(frame / 6) % 2;
+  drawSprite(walking || !p.onGround ? SPRITE_B : SPRITE_A, p.x - camX, p.y, p.facing < 0);
+}
+
+// ---------- Game loop ----------
+function loop() { update(); draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
