@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <title>8-bit Jump Demo</title>
 <style>
-  body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  body { margin: 0; background: #111; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; color: #888; font: 14px monospace; }
   canvas { width: 1024px; max-width: 100vw; image-rendering: pixelated; }
 </style>
 </head>
 <body>
 <canvas id="c" width="256" height="144"></canvas>
+<p>Move: ←/→ &nbsp; Jump: Space &nbsp; Fire: F (after getting the flower) &nbsp; Restart: R</p>
 <script>
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
@@ -17,12 +18,13 @@ ctx.imageSmoothingEnabled = false;
 
 // ---------- Constants ----------
 const W = 256, H = 144;
-const LEVEL_W = 480;      // level is wider than the screen, so the camera scrolls
-const GROUND = 112;       // y of the ground surface
+const LEVEL_W = 420;
+const GROUND = 112;
 const GRAVITY = 0.25, JUMP_V = -4.8, SPEED = 1.6;
 
-// ---------- Pixel-art sprite (12x16), digits index into PALETTE ----------
+// ---------- Pixel-art sprites (digits index into a palette) ----------
 const PALETTE = [null, '#d82800', '#fc9838', '#6c3c00', '#0058f8'];
+const POWER_PALETTE = [null, '#fcfcfc', '#fc9838', '#6c3c00', '#d82800'];
 const SPRITE_A = [
   "....11111...", "...111111111", "...333223...", "..3232222...",
   "..32332222..", "..33222223..", ".....2222...", "...11411....",
@@ -32,11 +34,17 @@ const SPRITE_A = [
 const SPRITE_B = SPRITE_A.slice(0, 13).concat(
   ["...4444444..", "..33444433..", "..333..333.."]
 );
+const ENEMY_PALETTE = [null, '#a84800', '#fc9838', '#000000', '#ffffff'];
+const ENEMY = [
+  "....1111....", "...111111...", "..11111111..", ".1441111441.",
+  ".1431111341.", "111111111111", "111111111111", "..22222222..",
+  "..22222222..", "...222222...", ".3333..3333.", "33333..33333"
+];
 
-function drawSprite(sprite, x, y, flip) {
+function drawSprite(sprite, x, y, flip, pal = PALETTE) {
   for (let r = 0; r < sprite.length; r++) {
     for (let c = 0; c < 12; c++) {
-      const color = PALETTE[+sprite[r][c] || 0];
+      const color = pal[+sprite[r][c] || 0];
       if (!color) continue;
       ctx.fillStyle = color;
       ctx.fillRect(Math.round(x) + (flip ? 11 - c : c), Math.round(y) + r, 1, 1);
@@ -46,16 +54,40 @@ function drawSprite(sprite, x, y, flip) {
 
 // ---------- Game state ----------
 const player = { x: 20, y: GROUND - 16, w: 12, h: 16, vx: 0, vy: 0, onGround: true, facing: 1 };
-const pipe = { x: 200, y: GROUND - 24, w: 24, h: 24 };
+const pipe  = { x: 190, y: GROUND - 24, w: 24, h: 24 };
+const block = { x: 50,  y: GROUND - 36, w: 16, h: 16, used: false };
+const item  = { x: block.x + 2, y: block.y - 12, w: 12, h: 12, active: false };
+const flag  = { x: 390, y: GROUND - 64, w: 4, h: 64 };
+const solids = [pipe, block];
 const clouds = [[30, 20], [140, 34], [260, 16], [380, 30]];
+let enemies, fireballs, state, hasPower, cooldown;
 let camX = 0, frame = 0;
+
+const makeEnemy = (min, max) =>
+  ({ x: min + 10, y: GROUND - 12, w: 12, h: 12, dir: -1, alive: true, min, max });
+
+function reset() {
+  Object.assign(player, { x: 20, y: GROUND - 16, vx: 0, vy: 0, onGround: true, facing: 1 });
+  block.used = false;
+  item.active = false;
+  enemies = [makeEnemy(90, 165), makeEnemy(225, 320)];
+  fireballs = [];
+  hasPower = false;
+  cooldown = 0;
+  state = 'play';          // 'play' | 'dead' | 'won'
+}
+reset();
 
 // ---------- Input ----------
 const keys = {};
-let jumpPressed = false;
+let jumpPressed = false, firePressed = false;
 addEventListener('keydown', e => {
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(e.key)) e.preventDefault();
-  if (!keys[e.key] && [' ', 'ArrowUp', 'w', 'W'].includes(e.key)) jumpPressed = true;
+  if (!keys[e.key]) {
+    if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)) jumpPressed = true;
+    if (['f', 'F', 'x', 'X'].includes(e.key)) firePressed = true;
+    if (['r', 'R'].includes(e.key) && state !== 'play') reset();
+  }
   keys[e.key] = true;
 });
 addEventListener('keyup', e => keys[e.key] = false);
@@ -68,36 +100,80 @@ const overlap = (a, b) =>
 
 // ---------- Update ----------
 function update() {
+  if (state !== 'play') return;
   const p = player;
   p.vx = (right() ? SPEED : 0) - (left() ? SPEED : 0);
   if (p.vx) p.facing = Math.sign(p.vx);
 
   if (jumpPressed && p.onGround) { p.vy = JUMP_V; p.onGround = false; }
   jumpPressed = false;
-  if (!jumpHeld() && p.vy < -2) p.vy = -2;   // release early = shorter hop
+  if (!jumpHeld() && p.vy < -2) p.vy = -2;
   p.vy += GRAVITY;
 
-  // Horizontal move, then resolve against pipe
+  // Horizontal move, resolve against solids (pipe, ? block)
   p.x += p.vx;
   p.x = Math.max(0, Math.min(LEVEL_W - p.w, p.x));
-  if (overlap(p, pipe)) p.x = p.vx > 0 ? pipe.x - p.w : pipe.x + pipe.w;
+  for (const s of solids) if (overlap(p, s)) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w;
 
-  // Vertical move, then resolve against pipe and ground
+  // Vertical move, resolve against solids and ground
   p.y += p.vy;
   p.onGround = false;
-  if (overlap(p, pipe)) {
-    if (p.vy > 0) { p.y = pipe.y - p.h; p.onGround = true; }
-    else p.y = pipe.y + pipe.h;
+  for (const s of solids) {
+    if (!overlap(p, s)) continue;
+    if (p.vy > 0) { p.y = s.y - p.h; p.onGround = true; }
+    else {
+      p.y = s.y + s.h;
+      if (s === block && !block.used) { block.used = true; item.active = true; }  // bonk the ? block
+    }
     p.vy = 0;
   }
   if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.onGround = true; }
 
-  // Camera follows the player, clamped to the level
+  // Power-up pickup
+  if (item.active && overlap(p, item)) { item.active = false; hasPower = true; }
+
+  // Shooting
+  if (firePressed && hasPower && cooldown <= 0) {
+    fireballs.push({ x: p.x + (p.facing > 0 ? p.w : -4), y: p.y + 6, w: 4, h: 4, vx: p.facing * 3, vy: 0 });
+    cooldown = 20;
+  }
+  firePressed = false;
+  cooldown--;
+
+  // Fireballs: gravity, bounce, hit enemies, vanish on walls or off-screen
+  for (const f of fireballs) {
+    f.vy += 0.2; f.x += f.vx; f.y += f.vy;
+    if (f.y + f.h >= GROUND) { f.y = GROUND - f.h; f.vy = -2.2; }
+    if (solids.some(s => overlap(f, s)) || f.x < camX - 8 || f.x > camX + W + 8) f.dead = true;
+    for (const e of enemies) if (e.alive && overlap(f, e)) { e.alive = false; f.dead = true; }
+  }
+  fireballs = fireballs.filter(f => !f.dead);
+
+  // Enemies: patrol, then stomp-or-die check
+  for (const e of enemies) {
+    if (!e.alive) continue;
+    e.x += e.dir * 0.5;
+    if (e.x < e.min || e.x + e.w > e.max) e.dir *= -1;
+    if (overlap(p, e)) {
+      if (p.vy > 0 && p.y + p.h - p.vy <= e.y + 4) { e.alive = false; p.vy = -3; }  // stomped
+      else state = 'dead';
+    }
+  }
+
+  // Goal
+  if (overlap(p, flag)) state = 'won';
+
   camX = Math.max(0, Math.min(LEVEL_W - W, p.x + p.w / 2 - W / 2));
-  frame++;
 }
 
 // ---------- Draw ----------
+function banner(title, sub) {
+  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 48, W, 44);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = '14px monospace'; ctx.fillText(title, W / 2, 68);
+  ctx.font = '8px monospace';  ctx.fillText(sub, W / 2, 82);
+}
+
 function draw() {
   ctx.fillStyle = '#5c94fc'; ctx.fillRect(0, 0, W, H);          // sky
 
@@ -120,13 +196,48 @@ function draw() {
   ctx.fillStyle = '#88f858'; ctx.fillRect(px + 3, py + 1, 3, 6); ctx.fillRect(px + 5, py + 9, 3, 15);
   ctx.fillStyle = '#005800'; ctx.fillRect(px + 20, py + 9, 2, 15); ctx.fillRect(px + 21, py + 1, 3, 7);
 
+  const bx = Math.round(block.x - camX), by = block.y;           // ? block
+  ctx.fillStyle = '#6c3c00'; ctx.fillRect(bx, by, 16, 16);
+  ctx.fillStyle = block.used ? '#9c7c4c' : '#fc9838'; ctx.fillRect(bx + 1, by + 1, 14, 14);
+  if (!block.used) {
+    ctx.fillStyle = '#6c3c00';
+    ctx.fillRect(bx + 5, by + 3, 6, 2); ctx.fillRect(bx + 9, by + 5, 2, 3);
+    ctx.fillRect(bx + 7, by + 7, 2, 2); ctx.fillRect(bx + 7, by + 11, 2, 2);
+  }
+
+  if (item.active) {                                             // fire flower
+    const ix = Math.round(item.x - camX), iy = item.y;
+    ctx.fillStyle = '#fc7460'; ctx.fillRect(ix + 2, iy, 8, 6);
+    ctx.fillStyle = '#fcfc00'; ctx.fillRect(ix + 4, iy + 2, 4, 2);
+    ctx.fillStyle = '#00a800'; ctx.fillRect(ix + 5, iy + 6, 2, 6);
+  }
+
+  const fx = Math.round(flag.x - camX);                          // goal flag
+  ctx.fillStyle = '#00a800'; ctx.fillRect(fx + 1, flag.y, 2, flag.h);
+  ctx.fillStyle = '#fcb800'; ctx.fillRect(fx, flag.y - 3, 4, 3);
+  ctx.fillStyle = '#d82800';
+  for (let i = 0; i < 8; i++) ctx.fillRect(fx + 1 - (8 - i), flag.y + 2 + i, 8 - i, 1);
+
+  for (const e of enemies)                                       // enemies
+    if (e.alive) drawSprite(ENEMY, e.x - camX, e.y, Math.floor(frame / 8) % 2, ENEMY_PALETTE);
+
+  for (const f of fireballs) {                                   // fireballs
+    const x = Math.round(f.x - camX), y = Math.round(f.y);
+    ctx.fillStyle = '#fc7460'; ctx.fillRect(x, y, 4, 4);
+    ctx.fillStyle = '#fcfc00'; ctx.fillRect(x + 1, y + 1, 2, 2);
+  }
+
   const p = player;                                              // player
   const walking = p.onGround && p.vx !== 0 && Math.floor(frame / 6) % 2;
-  drawSprite(walking || !p.onGround ? SPRITE_B : SPRITE_A, p.x - camX, p.y, p.facing < 0);
+  drawSprite(walking || !p.onGround ? SPRITE_B : SPRITE_A, p.x - camX, p.y,
+             p.facing < 0, hasPower ? POWER_PALETTE : PALETTE);
+
+  if (state === 'dead') banner('GAME OVER', 'Press R to retry');
+  if (state === 'won')  banner('LEVEL COMPLETE!', 'Press R to play again');
 }
 
 // ---------- Game loop ----------
-function loop() { update(); draw(); requestAnimationFrame(loop); }
+function loop() { frame++; update(); draw(); requestAnimationFrame(loop); }
 loop();
 </script>
 </body>
