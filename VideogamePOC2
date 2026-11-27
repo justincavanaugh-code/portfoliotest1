@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>8-bit Metroid-ish Demo</title>
+<style>
+  body { margin: 0; background: #111; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; color: #888; font: 14px monospace; }
+  canvas { width: 1024px; max-width: 100vw; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="256" height="144"></canvas>
+<p>Move: ←/→ &nbsp; Jump: Space &nbsp; Aim up: ↑ &nbsp; Shoot: F &nbsp; Restart: R</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// ---------- Constants ----------
+const W = 256, H = 144, T = 16, COLS = 48, ROWS = 9, LEVEL_W = COLS * T;
+const GRAVITY = 0.25, JUMP_V = -5.2, SPEED = 1.5;
+
+// ---------- Pixel-art sprites ----------
+const PALETTE = [null, '#f8a000', '#00e800', '#c84c0c', '#888888'];
+const SPRITE_A = [
+  "....1111....", "...111111...", "..11122111..", "..11122111..",
+  "...111111...", "..33333333..", ".1133333311.", ".1113333111.",
+  "..1111111444", "..1111111444", "...333333...", "...111111...",
+  "...111.111..", "..1111.1111.", "..1111.1111.", "..3333.3333."
+];
+const SPRITE_B = SPRITE_A.slice(0, 12).concat(
+  ["..111...111.", ".1111...1111", ".1111...1111", ".3333...3333"]
+);
+const ENEMY_PAL = [null, '#a800a8', '#fcfc00', '#000000'];
+const CRAWLER = [
+  "..1..11..1..", ".11.1111.11.", "111111111111", "112211112211",
+  "112311112311", "111111111111", ".1111111111.", "..11111111..",
+  ".1.1.11.1.1.", "1..1.11.1..1"
+];
+
+function drawSprite(sprite, x, y, flip, pal = PALETTE) {
+  for (let r = 0; r < sprite.length; r++) {
+    for (let c = 0; c < 12; c++) {
+      const color = pal[+sprite[r][c] || 0];
+      if (!color) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x) + (flip ? 11 - c : c), Math.round(y) + r, 1, 1);
+    }
+  }
+}
+
+// ---------- Game state ----------
+const player = { x: 20, y: 112, w: 10, h: 16, vx: 0, vy: 0, onGround: true, facing: 1, hp: 99, inv: 0, kb: 0, kd: 1 };
+const orb = { x: 43 * T + 2, y: 112, w: 12, h: 12 };
+const stars = Array.from({ length: 40 }, (_, i) => [(i * 97) % 256, (i * 41) % 130]);
+let map, enemies, bullets, state, cd, camX = 0, frame = 0;
+
+const mk = (t, min, max, y, hp) =>
+  ({ t, x: min + 10, y, w: 12, h: 10, dir: 1, min, max, hp, alive: true });
+
+function reset() {
+  map = Array.from({ length: ROWS }, () => Array(COLS).fill('.'));
+  const put = (r, c, n) => { for (let i = 0; i < n; i++) map[r][c + i] = '#'; };
+  put(0, 0, COLS); put(8, 0, COLS);                 // ceiling and floor
+  put(1, 22, 2);                                    // ceiling bump
+  put(6, 8, 4); put(4, 14, 4); put(6, 20, 4);       // floating platforms
+  put(7, 29, 2); put(6, 29, 2);                     // rock block to jump over
+  for (let r = 1; r < 8; r++) map[r][38] = r < 5 ? '#' : 'D';   // wall with a shootable door
+  Object.assign(player, { x: 20, y: 112, vx: 0, vy: 0, onGround: true, facing: 1, hp: 99, inv: 0, kb: 0 });
+  enemies = [mk('c', 80, 200, 118, 2), mk('c', 250, 440, 118, 2), mk('f', 330, 560, 80, 1)];
+  bullets = []; cd = 0; state = 'play';             // 'play' | 'dead' | 'won'
+}
+reset();
+
+// ---------- Input ----------
+const keys = {};
+let jumpPressed = false;
+addEventListener('keydown', e => {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(e.key)) e.preventDefault();
+  if (!keys[e.key]) {
+    if (e.key === ' ') jumpPressed = true;
+    if (['r', 'R'].includes(e.key) && state !== 'play') reset();
+  }
+  keys[e.key] = true;
+});
+addEventListener('keyup', e => keys[e.key] = false);
+const left  = () => keys['ArrowLeft'] || keys['a'] || keys['A'];
+const right = () => keys['ArrowRight'] || keys['d'] || keys['D'];
+const aimUp = () => keys['ArrowUp'] || keys['w'] || keys['W'];
+const fire  = () => keys['f'] || keys['F'] || keys['x'] || keys['X'];
+
+// ---------- Tile + collision helpers ----------
+const isSolid = (c, r) =>
+  c < 0 || c >= COLS || r < 0 || r >= ROWS || map[r][c] === '#' || map[r][c] === 'D';
+
+function hits(b) {
+  for (let r = Math.floor(b.y / T); r <= Math.floor((b.y + b.h - 0.01) / T); r++)
+    for (let c = Math.floor(b.x / T); c <= Math.floor((b.x + b.w - 0.01) / T); c++)
+      if (isSolid(c, r)) return true;
+  return false;
+}
+const overlap = (a, b) =>
+  a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+// ---------- Update ----------
+function update() {
+  if (state !== 'play') return;
+  const p = player;
+
+  if (p.kb > 0) { p.vx = p.kd * 2; p.kb--; }                     // knockback after a hit
+  else {
+    p.vx = (right() ? SPEED : 0) - (left() ? SPEED : 0);
+    if (p.vx) p.facing = Math.sign(p.vx);
+  }
+  if (jumpPressed && p.onGround) { p.vy = JUMP_V; p.onGround = false; }
+  jumpPressed = false;
+  if (!keys[' '] && p.vy < -2) p.vy = -2;                        // release early = short hop
+  p.vy += GRAVITY;
+
+  p.x += p.vx;                                                   // move X, snap out of tiles
+  if (hits(p)) p.x = p.vx > 0 ? Math.floor((p.x + p.w) / T) * T - p.w : (Math.floor(p.x / T) + 1) * T;
+  p.y += p.vy; p.onGround = false;                               // move Y, snap out of tiles
+  if (hits(p)) {
+    if (p.vy > 0) { p.y = Math.floor((p.y + p.h) / T) * T - p.h; p.onGround = true; }
+    else p.y = (Math.floor(p.y / T) + 1) * T;
+    p.vy = 0;
+  }
+  p.inv--;
+
+  // Shooting (hold to repeat; aim up with the up key)
+  if (fire() && cd <= 0) {
+    bullets.push(aimUp()
+      ? { x: p.x + p.w / 2 - 1, y: p.y - 4, w: 2, h: 4, vx: 0, vy: -4, life: 30 }
+      : { x: p.facing > 0 ? p.x + p.w + 1 : p.x - 5, y: p.y + 8, w: 4, h: 2, vx: p.facing * 4, vy: 0, life: 45 });
+    cd = 12;
+  }
+  cd--;
+
+  // Bullets: hit tiles (shooting a door opens it) and enemies
+  for (const b of bullets) {
+    b.x += b.vx; b.y += b.vy;
+    const c = Math.floor((b.x + b.w / 2) / T), r = Math.floor((b.y + b.h / 2) / T);
+    if (--b.life <= 0) b.dead = true;
+    if (isSolid(c, r)) {
+      if (map[r][c] === 'D') for (let i = 0; i < ROWS; i++) if (map[i][c] === 'D') map[i][c] = '.';
+      b.dead = true;
+    }
+    for (const e of enemies) if (e.alive && overlap(b, e)) { b.dead = true; if (--e.hp <= 0) e.alive = false; }
+  }
+  bullets = bullets.filter(b => !b.dead);
+
+  // Enemies: crawlers patrol the floor, flyers swoop in a sine wave
+  for (const e of enemies) {
+    if (!e.alive) continue;
+    e.x += e.dir * (e.t === 'f' ? 0.8 : 0.5);
+    if (e.x < e.min || e.x + e.w > e.max) e.dir *= -1;
+    if (e.t === 'f') e.y = 80 + Math.sin(frame / 25) * 32;
+    if (overlap(p, e) && p.inv <= 0) {
+      p.hp -= 25; p.inv = 60; p.kb = 10; p.kd = p.x < e.x ? -1 : 1; p.vy = -2.5;
+      if (p.hp <= 0) state = 'dead';
+    }
+  }
+
+  if (overlap(p, orb)) state = 'won';
+  camX = Math.round(Math.max(0, Math.min(LEVEL_W - W, p.x + p.w / 2 - W / 2)));
+}
+
+// ---------- Draw ----------
+function drawTile(ch, x, y) {
+  if (ch === '#') {
+    ctx.fillStyle = '#1c3c7c'; ctx.fillRect(x, y, T, T);
+    ctx.fillStyle = '#4c7cdc'; ctx.fillRect(x, y, T, 1); ctx.fillRect(x, y, 1, T);
+    ctx.fillStyle = '#0c1c4c'; ctx.fillRect(x, y + 15, T, 1); ctx.fillRect(x + 15, y, 1, T);
+    ctx.fillStyle = '#2c5cac'; ctx.fillRect(x + 4, y + 5, 3, 2); ctx.fillRect(x + 10, y + 10, 2, 2);
+  } else if (ch === 'D') {
+    ctx.fillStyle = '#fcfcfc'; ctx.fillRect(x + 1, y, T - 2, T);
+    ctx.fillStyle = '#0070ec'; ctx.fillRect(x + 3, y, T - 6, T);
+    ctx.fillStyle = '#58a8fc'; ctx.fillRect(x + 5, y, 2, T);
+  }
+}
+
+function banner(title, sub) {
+  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 48, W, 44);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = '14px monospace'; ctx.fillText(title, W / 2, 68);
+  ctx.font = '8px monospace';  ctx.fillText(sub, W / 2, 82);
+}
+
+function draw() {
+  ctx.fillStyle = '#000018'; ctx.fillRect(0, 0, W, H);            // cave darkness
+  ctx.fillStyle = '#4c4c8c';
+  for (const [sx, sy] of stars) ctx.fillRect((((sx - camX * 0.3) % W) + W) % W, sy, 1, 1);
+
+  for (let c = Math.floor(camX / T); c <= Math.floor(camX / T) + W / T + 1 && c < COLS; c++)
+    for (let r = 0; r < ROWS; r++) drawTile(map[r][c], c * T - camX, r * T);
+
+  const ox = orb.x - camX, oy = orb.y + Math.round(Math.sin(frame / 10) * 2);   // goal orb
+  ctx.fillStyle = '#00e8d8'; ctx.fillRect(ox + 2, oy, 8, 12); ctx.fillRect(ox, oy + 2, 12, 8);
+  ctx.fillStyle = frame % 30 < 15 ? '#fff' : '#a8fcf0'; ctx.fillRect(ox + 4, oy + 4, 4, 4);
+
+  for (const e of enemies) {
+    if (!e.alive) continue;
+    if (e.t === 'c') drawSprite(CRAWLER, e.x - camX, e.y, Math.floor(frame / 8) % 2, ENEMY_PAL);
+    else {                                                        // flyer
+      const x = Math.round(e.x - camX), y = Math.round(e.y), flap = frame % 16 < 8;
+      ctx.fillStyle = '#fc7460'; ctx.fillRect(x + 3, y + 3, 6, 6);
+      ctx.fillStyle = '#fcfc00'; ctx.fillRect(x + 5, y + 5, 2, 2);
+      ctx.fillStyle = '#d82800'; ctx.fillRect(x, y + (flap ? 1 : 4), 4, 2); ctx.fillRect(x + 8, y + (flap ? 1 : 4), 4, 2);
+    }
+  }
+
+  ctx.fillStyle = '#fcd800';                                      // bullets
+  for (const b of bullets) ctx.fillRect(Math.round(b.x - camX), Math.round(b.y), b.w, b.h);
+
+  const p = player;                                               // player (blinks while invincible)
+  if (p.inv <= 0 || frame % 4 < 2) {
+    const walking = p.onGround && p.vx !== 0 && Math.floor(frame / 6) % 2;
+    drawSprite(walking || !p.onGround ? SPRITE_B : SPRITE_A, p.x - 1 - camX, p.y, p.facing < 0);
+  }
+
+  ctx.fillStyle = '#fff'; ctx.font = '8px monospace'; ctx.textAlign = 'left';   // HUD
+  ctx.fillText('EN ' + String(Math.max(0, p.hp)).padStart(2, '0'), 4, 11);
+
+  if (state === 'dead') banner('GAME OVER', 'Press R to retry');
+  if (state === 'won')  banner('AREA CLEARED!', 'Press R to play again');
+}
+
+// ---------- Game loop ----------
+function loop() { frame++; update(); draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
