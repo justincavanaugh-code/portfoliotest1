@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>8-bit Zelda-ish Demo</title>
+<style>
+  body { margin: 0; background: #111; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; color: #888; font: 14px monospace; }
+  canvas { width: min(1024px, 100vw, 110vh); image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="256" height="176"></canvas>
+<p>Move: arrows/WASD &nbsp; Sword: Space &nbsp; Goal: enter the dark opening at the top &nbsp; Restart: R</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// ---------- Constants and level (T = tree, R = rock, . = grass) ----------
+const W = 256, H = 176, TS = 16, COLS = 16, ROWS = 11, SPEED = 1;
+const MAP = [
+  "TTTTTTT..TTTTTTT",
+  "T..............T",
+  "T...R......T...T",
+  "T..............T",
+  "T.......RR.....T",
+  "T..T...........T",
+  "T.........R....T",
+  "T....T.........T",
+  "T..R...........T",
+  "T..............T",
+  "TTTTTTTTTTTTTTTT"
+];
+const goal = { x: 112, y: 0, w: 32, h: 12 };   // the opening at the top
+
+// ---------- Game state ----------
+const player = { x: 122, y: 132, w: 12, h: 12, fx: 0, fy: -1, walk: 0, hp: 3, inv: 0, kb: 0, kx: 0, ky: 0 };
+let enemies, state, atk = 0, frame = 0;
+
+function reset() {
+  Object.assign(player, { x: 122, y: 132, fx: 0, fy: -1, hp: 3, inv: 0, kb: 0 });
+  enemies = [[56, 48], [176, 96]].map(([x, y]) =>
+    ({ x, y, w: 12, h: 12, d: [0, 1], t: 30, alive: true, poof: 0 }));
+  atk = 0; state = 'play';                      // 'play' | 'dead' | 'won'
+}
+reset();
+
+// ---------- Input ----------
+const keys = {};
+let atkPressed = false;
+addEventListener('keydown', e => {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
+  if (!keys[e.key]) {
+    if ([' ', 'j', 'J', 'x', 'X', 'z', 'Z'].includes(e.key)) atkPressed = true;
+    if (['r', 'R'].includes(e.key) && state !== 'play') reset();
+  }
+  keys[e.key] = true;
+});
+addEventListener('keyup', e => keys[e.key] = false);
+const left  = () => keys['ArrowLeft']  || keys['a'] || keys['A'];
+const right = () => keys['ArrowRight'] || keys['d'] || keys['D'];
+const up    = () => keys['ArrowUp']    || keys['w'] || keys['W'];
+const down  = () => keys['ArrowDown']  || keys['s'] || keys['S'];
+
+// ---------- Helpers ----------
+const isSolid = (c, r) =>
+  c < 0 || c >= COLS || r < 0 || r >= ROWS || 'TR'.includes(MAP[r][c]);
+
+function hits(b) {
+  for (let r = Math.floor(b.y / TS); r <= Math.floor((b.y + b.h - 0.01) / TS); r++)
+    for (let c = Math.floor(b.x / TS); c <= Math.floor((b.x + b.w - 0.01) / TS); c++)
+      if (isSolid(c, r)) return true;
+  return false;
+}
+// Move one axis at a time so you slide along obstacles. Returns true if blocked.
+function move(b, dx, dy) {
+  let blocked = false;
+  b.x += dx; if (hits(b)) { b.x -= dx; blocked = true; }
+  b.y += dy; if (hits(b)) { b.y -= dy; blocked = true; }
+  return blocked;
+}
+const overlap = (a, b) =>
+  a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+function swordRect() {
+  const p = player;
+  return p.fx
+    ? { x: p.fx > 0 ? p.x + p.w : p.x - 12, y: p.y + 4, w: 12, h: 4 }
+    : { x: p.x + 4, y: p.fy > 0 ? p.y + p.h : p.y - 12, w: 4, h: 12 };
+}
+
+// ---------- Update ----------
+function update() {
+  if (state !== 'play') return;
+  const p = player;
+
+  if (atkPressed && atk <= 0) atk = 14;
+  atkPressed = false;
+
+  if (p.kb > 0) { move(p, p.kx * 2, p.ky * 2); p.kb--; }         // knocked back
+  else if (atk <= 0) {                                           // no walking mid-swing
+    let dx = (right() ? 1 : 0) - (left() ? 1 : 0);
+    let dy = (down() ? 1 : 0) - (up() ? 1 : 0);
+    if (dx) dy = 0;                                              // no diagonals, like classic Zelda
+    if (dx || dy) { move(p, dx * SPEED, dy * SPEED); p.fx = dx; p.fy = dy; p.walk++; }
+  }
+  p.inv--;
+
+  if (atk > 0) {                                                 // sword kills enemies it touches
+    const s = swordRect();
+    for (const e of enemies) if (e.alive && overlap(s, e)) { e.alive = false; e.poof = 10; }
+    atk--;
+  }
+
+  for (const e of enemies) {
+    if (e.poof > 0) e.poof--;
+    if (!e.alive) continue;
+    if (--e.t <= 0) {                                            // pick a new random direction
+      e.d = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(Math.random() * 4)];
+      e.t = 40 + Math.random() * 60;
+    }
+    if (move(e, e.d[0] * 0.6, e.d[1] * 0.6)) e.t = 0;            // hit a wall: turn around soon
+    if (overlap(p, e) && p.inv <= 0) {                           // Link takes damage
+      const dx = p.x - e.x, dy = p.y - e.y;
+      p.kx = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0;
+      p.ky = p.kx ? 0 : Math.sign(dy) || 1;
+      p.hp--; p.inv = 60; p.kb = 8;
+      if (p.hp <= 0) state = 'dead';
+    }
+  }
+
+  if (overlap(p, goal)) state = 'won';
+}
+
+// ---------- Draw ----------
+function drawTile(ch, c, r) {
+  const x = c * TS, y = r * TS;
+  if (ch === 'T') {
+    ctx.fillStyle = '#005800'; ctx.fillRect(x + 1, y + 1, 14, 14);
+    ctx.fillStyle = '#00a800'; ctx.fillRect(x + 3, y + 2, 10, 9);
+    ctx.fillStyle = '#88d800'; ctx.fillRect(x + 4, y + 3, 3, 2);
+    ctx.fillStyle = '#6c3c00'; ctx.fillRect(x + 6, y + 11, 4, 5);
+  } else if (ch === 'R') {
+    ctx.fillStyle = '#686868'; ctx.fillRect(x + 2, y + 12, 12, 2);
+    ctx.fillStyle = '#a8a8a8'; ctx.fillRect(x + 2, y + 4, 12, 9); ctx.fillRect(x + 4, y + 2, 8, 2);
+    ctx.fillStyle = '#fcfcfc'; ctx.fillRect(x + 4, y + 5, 3, 2);
+  } else if ((c * 7 + r * 3) % 5 === 0) {                        // grass flecks
+    ctx.fillStyle = '#4c9030'; ctx.fillRect(x + 4, y + 6, 2, 2); ctx.fillRect(x + 10, y + 11, 2, 2);
+  }
+}
+
+function drawLink(x, y, fx, fy, step) {
+  const g = '#00a800', skin = '#fc9838';
+  ctx.fillStyle = g; ctx.fillRect(x + 3, y, 10, fy < 0 ? 8 : 4);                // cap
+  if (fy >= 0) {
+    ctx.fillStyle = skin; ctx.fillRect(x + 4, y + 3, 8, 6);                      // face
+    ctx.fillStyle = '#000';
+    if (fy > 0 || fx < 0) ctx.fillRect(x + 5, y + 5, 1, 2);
+    if (fy > 0 || fx > 0) ctx.fillRect(x + 10, y + 5, 1, 2);
+  }
+  ctx.fillStyle = g; ctx.fillRect(x + 3, y + 9, 10, 5);                          // tunic
+  ctx.fillStyle = '#6c3c00'; ctx.fillRect(x + 3, y + 11, 10, 1);                 // belt
+  const s = Math.floor(step / 6) % 2;                                            // walking feet
+  ctx.fillRect(x + 4, y + 14 - s, 3, 2); ctx.fillRect(x + 9, y + 13 + s, 3, 2);
+}
+
+function drawEnemy(e) {
+  const x = Math.round(e.x), y = Math.round(e.y), leg = Math.floor(frame / 8) % 2;
+  ctx.fillStyle = '#d82800'; ctx.fillRect(x + 1, y + 1, 10, 9);
+  ctx.fillStyle = '#fc7460'; ctx.fillRect(x + 3 + e.d[0] * 4, y + 4 + e.d[1] * 4, 4, 4);   // snout points the way it walks
+  ctx.fillStyle = '#fff'; ctx.fillRect(x + 3, y + 2, 2, 2); ctx.fillRect(x + 7, y + 2, 2, 2);
+  ctx.fillStyle = '#a80000'; ctx.fillRect(x + 1, y + 10 - leg, 3, 2); ctx.fillRect(x + 8, y + 9 + leg, 3, 2);
+}
+
+function banner(title, sub) {
+  ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(0, 66, W, 44);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = '14px monospace'; ctx.fillText(title, W / 2, 86);
+  ctx.font = '8px monospace';  ctx.fillText(sub, W / 2, 100);
+}
+
+function draw() {
+  ctx.fillStyle = '#5ca83c'; ctx.fillRect(0, 0, W, H);                           // grass
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) drawTile(MAP[r][c], c, r);
+  ctx.fillStyle = '#000'; ctx.fillRect(112, 0, 32, 16);                          // dark opening
+  ctx.fillStyle = frame % 40 < 20 ? '#fcfc00' : '#fc9838';                       // goal arrow
+  ctx.fillRect(126, 4, 4, 6); ctx.fillRect(124, 4, 8, 2);
+
+  for (const e of enemies) {
+    if (e.alive) drawEnemy(e);
+    else if (e.poof > 0) { ctx.fillStyle = '#fff'; const s = 12 - e.poof; ctx.fillRect(Math.round(e.x + 6 - s / 2), Math.round(e.y + 6 - s / 2), s, s); }
+  }
+
+  const p = player;
+  if (atk > 0) {                                                                 // sword
+    const s = swordRect();
+    ctx.fillStyle = '#d8d8d8'; ctx.fillRect(s.x, s.y, s.w, s.h);
+    ctx.fillStyle = '#58a8fc'; ctx.fillRect(s.x + (p.fx > 0 ? s.w - 2 : 0), s.y + (p.fy > 0 ? s.h - 2 : 0), p.fx ? 2 : s.w, p.fx ? s.h : 2);
+  }
+  if (p.inv <= 0 || frame % 4 < 2) drawLink(Math.round(p.x) - 2, Math.round(p.y) - 3, p.fx, p.fy, p.walk);
+
+  for (let i = 0; i < 3; i++) {                                                  // hearts HUD
+    const x = 4 + i * 9, y = 5;
+    ctx.fillStyle = i < p.hp ? '#d82800' : '#400000';
+    ctx.fillRect(x + 1, y, 2, 1); ctx.fillRect(x + 4, y, 2, 1); ctx.fillRect(x, y + 1, 7, 2);
+    ctx.fillRect(x + 1, y + 3, 5, 1); ctx.fillRect(x + 2, y + 4, 3, 1); ctx.fillRect(x + 3, y + 5, 1, 1);
+  }
+
+  if (state === 'dead') banner('GAME OVER', 'Press R to retry');
+  if (state === 'won')  banner('YOU MADE IT!', 'Press R to play again');
+}
+
+// ---------- Game loop ----------
+function loop() { frame++; update(); draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
