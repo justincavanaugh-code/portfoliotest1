@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Idea to Adoption | Justin Cavanaugh Portfolio</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* CSS maintained from model page for visual consistency */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+        }
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+        }
+        .sidebar a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin: 15px 0;
+        }
+        .sidebar a:hover { color: white; }
+        
+        .main-content {
+            margin-left: 290px;
+            padding: 40px;
+            max-width: 900px;
+        }
+        .project-header {
+            border-bottom: 3px solid #3498db;
+            margin-bottom: 30px;
+        }
+        .project-header h1 {
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            font-style: italic;
+            color: #5d6d7e;
+            margin: 0 0 20px 0;
+        }
+        .section-title {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+        .method-box {
+            background: #f4f7f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .tool-tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        .case-study {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            font-style: italic;
+        }
+        .terminal-text {
+            background: #222;
+            color: #00ff00;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .note-box {
+            background: #eaf4fb;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+            padding: 15px 20px;
+            margin: 25px 0;
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+        .note-box p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Portfolio</h2>
+        <a href="index.html">← Back to Projects</a>
+        <hr>
+        <a href="#overview">Overview</a>
+        <a href="#discovery">Discovery & Relationships</a>
+        <a href="#technical-details">Technical Details</a>
+        <a href="#challenges">Challenges & Solutions</a>
+        <a href="#outcomes">Outcomes</a>
+    </nav>
+
+    <main class="main-content">
+        <header class="project-header">
+            <h1>From Idea to Adoption: Using Azure DevOps, Power Automate, and AI to Transform Team Capacity Planning</h1>
+            <p class="subtitle">How I researched, prototyped, and introduced a new approach to planning and tracking team work</p>
+            <p><strong>Roles:</strong> Technical Lead, Consultant, Initiative Lead</p>
+            <p><strong>Tools:</strong> 
+                <span class="tool-tag">AI Learning Partner</span>        
+                <span class="tool-tag">Power Automate</span>
+                <span class="tool-tag">Azure DevOps (ADO)</span>
+
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2 class="section-title">Project Overview</h2>
+            <p>When I joined my team, I saw an opportunity to improve how we assigned work, tracked projects, and measured team capacity. My team of instructional designers, documentation specialists, and facilitators collaborates on shared projects, and our existing work-management tool was difficult to learn and offered limited visibility into workload and capacity.</p>
+            <p>Drawing on my previous experience with Azure DevOps (ADO), I believed it could be a more accessible and flexible alternative. Rather than immediately recommending a new platform, I researched the opportunity, consulted with stakeholders and technical partners, and built a series of proofs of concept to test whether ADO could meet the team's needs. Along the way, I used Power Automate to streamline how work enters the system and AI as a learning partner to build the technical skills the project required.</p>
+            <p><strong>The result:</strong> my team adopted Azure DevOps as its capacity-planning and work-management tool, improving the efficiency and visibility of our workflow while reducing costs compared with the tool it replaced. The project also generated broader organizational interest, leading to demonstrations for senior leaders exploring similar work and capacity-planning needs.</p>
+        </section>
+
+        <aside class="note-box" role="note">
+            <p><strong>A note on confidentiality:</strong> Out of respect for my employer, this summary intentionally leaves out screenshots, internal data, and identifying details. It focuses on the approach, the process, and the results.</p>
+        </aside>
+
+        <section id="discovery">
+            <h2 class="section-title">Discovery & Relationship Building</h2>
+            <p>Although this summary highlights navigating several technical challenges, the foundation for the success of this project was teamwork and relationship building. And before developing a solution, I focused on understanding both the people doing the work and the organizational systems that would support it.</p>
+
+            <div class="method-box">
+                <h4>Understanding the Work</h4>
+                <p>I partnered with Instructional Designers, Facilitators, Documentation Specialists and leaders to understand their workflows, pain points, and requirements. I kept teammates involved throughout the project through prototypes, demonstrations, and feedback sessions, so their input guided what I tested and refined.</p>
+
+                <h4>Building Technical Partnerships</h4>
+                <p>The project also required building relationships with coworkers from a variety of teams. I developed a connection within Technology Support, who helped me find the right technical partners. From there, I built relationships with a Solution Adoption Engineer and a Manager of Platform Engineering.</p>
+                <p>These partnerships helped me obtain appropriate licensing, understand enterprise requirements, validate technical assumptions, and determine when an idea could be explored independently versus when additional IT expertise was needed.</p>
+            </div>
+        </section>
+
+        <section id="technical-details">
+            <h2 class="section-title">Technical Implementation</h2>
+            <p>Rather than designing a complete system upfront, I used a proof-of-concept approach. Each prototype addressed a specific business question, and stakeholder feedback determined what was valuable enough to pursue further.</p>
+            
+            <div class="terminal-text">
+                [Cycle] Business need → stakeholder input → AI-assisted learning<br>
+                [Cycle] → prototype → test → feedback → refinement<br>
+                [Detail] → Created a SharePoint List as a key trigger in the Power Automate/ADO cycle
+            </div>
+
+            <div class="method-box">
+                <h4>Stakeholder-Facing Prototyping</h4>
+                <p>I built an ADO environment where stakeholders could see how work could be assigned, tracked, and measured. I then tested ways to simplify the processes surrounding the platform:</p>
+                <ul>
+                    <li>Improving visibility into assignments, workload, and capacity</li>
+                    <li>Automating intake from familiar tools such as Microsoft Forms and Outlook</li>
+                    <li>Reducing manual steps through Power Automate</li>
+                    <li>Exploring migration of existing work from Smartsheet to ADO</li>
+                    <li>Creating views and dashboards to support employees and leaders</li>
+                </ul>
+
+                <h4>AI as a Learning Parnter and Problem-Solving Tool</h4>
+                <p>Some of the Power Automate-related configuration was outside my existing expertise. I used AI as an on-demand learning partner, especially for advanced and automated intake workflows. It helped me break unfamiliar concepts into manageable steps, troubleshoot problems, and progressively build more sophisticated prototypes.</p>
+                <p>For example, I used AI assistance to learn how intake requests received through Forms or Outlook could automatically initiate work in ADO. Rather than learning these technologies separately and applying them later, I learned them in the context of the problem I was actively solving. When prototypes didn't behave as expected, I used AI to identify potential causes, compare alternatives, and choose the next practical experiment.</p>
+
+                <h4>AI as a Project Consultant</h4>
+                <p>Before investing significant time in an idea, I used AI to evaluate scope, effort, complexity, and dependencies. This helped me tell whether a proposed enhancement was a straightforward experiment or a more complex effort involving additional licensing, permissions, systems, or technical support. It helped me prioritize experiments, manage scope, and arrive at conversations with IT with better-informed questions.</p>
+
+                <h4>Leadership Engagement</h4>
+                <p>Stakeholder demonstrations were part of the project from the beginning. As successful demos gained visibility, interest expanded beyond the original team, and I was asked to present the solution to several senior leaders exploring options for work management and capacity planning.</p>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2 class="section-title">Key Challenge</h2>
+            <div class="case-study">
+                <p><strong>The Hurdle:</strong> Managing this project required me to new skills related to configuring and testing advanced Power Automate workflows and automated intake processes. I also needed to determine which ideas I could pursue on my own and which needed licensing, permissions, or IT support.</p>
+                <p><strong>The Fix:</strong> I used AI as a learning partner to build new skills in the context of real problems, and as an early-stage consultant to assess the scope and complexity of each idea. AI accelerated the process, while hands-on testing, stakeholder feedback, and consultation with internal technical experts remained the basis for decision-making. AI did not replace expertise or professional judgment; it helped me learn faster, assess options earlier, and make better use of my time (and that of my project partners).</p>
+            </div>
+        </section>
+
+        <section id="outcomes">
+            <h2 class="section-title">Outcomes & Skills</h2>
+            <ul>
+                <li><strong>Initiative:</strong> Identified and acted on an operational need rather than waiting for a solution to be assigned.</li>
+                <li><strong>Cross-Functional Partnership:</strong> Built relationships across instructional design, facilitation, documentation, leadership, and IT.</li>
+                <li><strong>Prototyping & Scope Management:</strong> Translated stakeholder needs into practical prototypes and demonstrations, using feedback and evidence to guide development and manage scope.</li>
+                <li><strong>AI-Assisted Learning:</strong> Built new technical capabilities by learning with AI in the context of real problems.</li>
+                <li><strong>Strategic Use of AI:</strong> Evaluated complexity and effort before investing significant development time.</li>
+                <li><strong>Enterprise Navigation:</strong> Worked through licensing and enterprise technology requirements via relationships with internal experts.</li>
+                <li><strong>Communication:</strong> Presented solutions to audiences ranging from individual contributors to senior leaders.</li>
+            </ul>
+
+            <p><strong>Final Result:</strong> The research, prototypes, stakeholder consultation, and demonstrations led my team to adopt Azure DevOps as its capacity-planning and work-management solution, providing a more efficient way to manage and visualize work at a lower cost than the previous tool. Moreover, my demonstrations led to ADO being explored and adopted by multiple teams within my divsion.</p>
+
+            <p>Ultimately, this project was less about implementing a particular technology than about recognizing a business problem and moving a potential solution from idea to adoption. It required initiative, relationship building, consultation, experimentation, continuous learning, project judgment, and communication. It also demonstrates how I use AI professionally: to extend my capabilities and accelerate learning while keeping human expertise, stakeholder needs, and business value at the center of my work.</p>
+        </section>
+    </main>
+
+</body>
+</html>
