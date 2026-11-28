@@ -236,6 +236,46 @@ function draw() {
   if (state === 'won')  banner('LEVEL COMPLETE!', 'Press R to play again');
 }
 
+// ---------- Music (upbeat C-major loop) ----------
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+const master = AC.createGain();
+master.gain.value = 0.15;                       // overall volume
+master.connect(AC.destination);
+const hz = m => 440 * 2 ** ((m - 69) / 12);     // MIDI note number -> frequency
+const STEP = 0.18;                              // seconds per eighth note (~167 BPM)
+
+// 4 bars x 8 steps, 0 = rest. Chords: C, F, G, C
+const MELODY = [
+  72,0,76,0, 79,0,76,0,
+  77,0,81,0, 77,0,72,0,
+  74,0,79,0, 83,0,79,74,
+  76,0,72,0, 79,76,72,0
+];
+const BASS_ROOTS = [48, 41, 43, 48];
+
+function tone(type, midi, t, dur, vol) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = hz(midi);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);   // fade out so notes don't click
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + dur);
+}
+
+let step = 0, nextTime = 0, timer = null, muted = false;
+function scheduler() {                          // queues notes slightly ahead of time
+  while (nextTime < AC.currentTime + 0.2) {
+    const bar = Math.floor(step / 8), beat = step % 8;
+    if (MELODY[step]) tone('square', MELODY[step], nextTime, STEP * 1.2, 0.4);
+    if (beat % 2 === 0) tone('triangle', BASS_ROOTS[bar] + (beat % 4 === 2 ? 7 : 0), nextTime, STEP * 1.4, 1);
+    nextTime += STEP; step = (step + 1) % 32;
+  }
+}
+addEventListener('keydown', e => {
+  if (e.key === 'm' || e.key === 'M') { muted = !muted; master.gain.value = muted ? 0 : 0.15; }
+  if (!timer) { AC.resume(); nextTime = AC.currentTime + 0.1; timer = setInterval(scheduler, 50); }
+});
+
 // ---------- Game loop ----------
 function loop() { frame++; update(); draw(); requestAnimationFrame(loop); }
 loop();
