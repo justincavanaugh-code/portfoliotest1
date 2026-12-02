@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Gamepad + Audio Test</title>
+<style>
+  body { margin:0; background:#111; display:flex; justify-content:center; align-items:center; height:100vh; }
+  canvas { width:768px; height:432px; image-rendering:pixelated; border:2px solid #333; }
+</style>
+</head>
+<body>
+<canvas id="c" width="256" height="144"></canvas>
+<script>
+// ---------- Setup ----------
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 256, H = 144;
+const DEAD = 0.4;          // stick deadzone
+const SPEED = 1.6;
+
+// ---------- Input ----------
+const keys = {};
+addEventListener('keydown', e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup',   e => { keys[e.code] = false; });
+
+let padName = null;
+let ax = 0, ay = 0;                       // movement axes, -1..1
+let held = Array(16).fill(false);         // button held this frame
+let prev = Array(16).fill(false);         // button held last frame
+let hit  = Array(16).fill(false);         // button JUST pressed this frame
+
+function pollInput() {
+  const pad = Array.from(navigator.getGamepads()).find(p => p);
+  padName = pad ? pad.id : null;
+  ax = 0; ay = 0;
+  const b = Array(16).fill(false);
+
+  if (pad) {
+    if (Math.abs(pad.axes[0]) > DEAD) ax = pad.axes[0];
+    if (Math.abs(pad.axes[1]) > DEAD) ay = pad.axes[1];
+    for (let i = 0; i < 16; i++) b[i] = !!(pad.buttons[i] && pad.buttons[i].pressed);
+    if (b[14]) ax = -1;  if (b[15]) ax = 1;     // D-pad left/right
+    if (b[12]) ay = -1;  if (b[13]) ay = 1;     // D-pad up/down
+  }
+
+  // Keyboard merged in too (arrows + Z/X/A/S = buttons 0/1/2/3, Enter = Start, Tab-free: Q = Select)
+  if (keys.ArrowLeft)  ax = -1;
+  if (keys.ArrowRight) ax = 1;
+  if (keys.ArrowUp)    ay = -1;
+  if (keys.ArrowDown)  ay = 1;
+  b[0] = b[0] || !!keys.KeyZ;
+  b[1] = b[1] || !!keys.KeyX;
+  b[2] = b[2] || !!keys.KeyA;
+  b[3] = b[3] || !!keys.KeyS;
+  b[9] = b[9] || !!keys.Enter;
+
+  for (let i = 0; i < 16; i++) hit[i] = b[i] && !prev[i];
+  prev = held = b;
+}
+
+// ---------- State ----------
+let p, bullets, flash, spin, face;
+function reset() {
+  p = { x: W / 2, y: 60 };
+  bullets = [];
+  flash = 0;      // frames of flash remaining
+  spin = 0;       // frames of spin remaining
+  face = { x: 1, y: 0 };
+}
+reset();
+let angle = 0;
+
+// ---------- Update ----------
+function update() {
+  pollInput();
+
+  p.x = Math.max(4, Math.min(W - 4, p.x + ax * SPEED));
+  p.y = Math.max(4, Math.min(H - 24, p.y + ay * SPEED));
+
+  // Facing = dominant axis (same idea as Zelda's no-diagonals rule)
+  if (Math.abs(ax) > 0.1 || Math.abs(ay) > 0.1) {
+    face = Math.abs(ax) >= Math.abs(ay) ? { x: Math.sign(ax), y: 0 } : { x: 0, y: Math.sign(ay) };
+  }
+
+  if (hit[0]) { bullets.push({ x: p.x, y: p.y, dx: face.x * 4, dy: face.y * 4 }); laser(); } // A: fire + sound
+  if (hit[1]) flash = 12;                                                                       // B: flash
+  if (hit[2]) spin = 30;                                                                        // X: spin
+  if (hit[3] || hit[9]) reset();                                                                // Y / Start: reset
+  if (hit[8]) toggleMute();                                                                     // Select: mute
+
+  bullets.forEach(b => { b.x += b.dx; b.y += b.dy; });
+  bullets = bullets.filter(b => b.x > -4 && b.x < W + 4 && b.y > -4 && b.y < H + 4);
+
+  if (flash > 0) flash--;
+  if (spin > 0) { spin--; angle += 0.5; } else { angle = Math.atan2(face.y, face.x); }
+}
+
+// ---------- Draw ----------
+function draw() {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+
+  // bullets
+  ctx.fillStyle = '#ff0';
+  bullets.forEach(b => ctx.fillRect(b.x - 1, b.y - 1, 3, 3));
+
+  // player dot (red flash when B pressed)
+  ctx.fillStyle = (flash > 0 && flash % 4 < 2) ? '#f33' : '#4cf';
+  ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+
+  // direction tick (makes spinning visible)
+  ctx.strokeStyle = '#fff';
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+  ctx.lineTo(p.x + Math.cos(angle) * 8, p.y + Math.sin(angle) * 8);
+  ctx.stroke();
+
+  // status text
+  ctx.fillStyle = '#8f8';
+  ctx.font = '8px monospace';
+  ctx.fillText(padName ? 'PAD: ' + padName.slice(0, 38) : 'No pad - press a button on it', 4, 10);
+  ctx.fillStyle = '#888';
+  ctx.fillText('A:fire B:flash X:spin Y/Start:reset Select/M:mute', 4, 20);
+  ctx.fillStyle = timer ? '#8f8' : '#fa0';
+  ctx.fillText(timer ? (muted ? 'Audio: muted' : 'Audio: playing') : 'Click page or press a key for audio', 4, 30);
+  ctx.fillStyle = '#888';
+  ctx.fillText('axes ' + ax.toFixed(2) + ', ' + ay.toFixed(2), 4, H - 20);
+
+  // button monitor: 16 boxes, lit while held, numbered by index
+  for (let i = 0; i < 16; i++) {
+    ctx.fillStyle = held[i] ? '#0f0' : '#333';
+    ctx.fillRect(4 + i * 15, H - 14, 12, 10);
+    ctx.fillStyle = held[i] ? '#000' : '#888';
+    ctx.fillText(i.toString(16).toUpperCase(), 8 + i * 15, H - 6);
+  }
+}
+
+// ---------- Audio (heroic space-march + laser) ----------
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+const master = AC.createGain();
+master.gain.value = 0.15;
+master.connect(AC.destination);
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const STEP = 0.16;                              // fast: ~190 BPM eighths
+
+// 4 bars x 8 steps. Chords: Gm, Eb, Cm, D
+const MELODY = [
+  67,0,67,67, 74,0,72,70,
+  75,0,75,75, 82,0,79,75,
+  72,0,72,72, 79,0,77,75,
+  74,0,77,0,  81,0,74,0
+];
+const BASS_ROOTS = [43, 39, 48, 50];
+const BASS_PATTERN = [1,0,1,1, 1,0,1,1];
+
+function tone(type, midi, t, dur, vol) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = hz(midi);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + dur);
+}
+
+function laser() {                              // pitch sweeps down fast = "pew"
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(1800, t);
+  o.frequency.exponentialRampToValueAtTime(120, t + 0.18);
+  g.gain.setValueAtTime(0.5, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.2);
+}
+
+let step = 0, nextTime = 0, timer = null, muted = false;
+function scheduler() {
+  while (nextTime < AC.currentTime + 0.2) {
+    const bar = Math.floor(step / 8), beat = step % 8;
+    if (MELODY[step]) tone('square', MELODY[step], nextTime, STEP * 1.5, 0.4);
+    if (BASS_PATTERN[beat]) tone('triangle', BASS_ROOTS[bar], nextTime, STEP * 0.9, 1);
+    nextTime += STEP; step = (step + 1) % 32;
+  }
+}
+function startAudio() {
+  if (timer) return;
+  AC.resume(); nextTime = AC.currentTime + 0.1; timer = setInterval(scheduler, 50);
+}
+function toggleMute() {
+  muted = !muted; master.gain.value = muted ? 0 : 0.15;
+}
+addEventListener('keydown', e => {
+  if (e.key === 'm' || e.key === 'M') toggleMute();
+  startAudio();
+});
+addEventListener('pointerdown', startAudio);    // click/tap also counts as a user gesture
+
+// ---------- Game loop ----------
+function loop() { update(); draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
