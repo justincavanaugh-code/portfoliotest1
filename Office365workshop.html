@@ -123,6 +123,30 @@
             font-size: 0.95em;
             color: #2c3e50;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+
+            .sidebar {
+                position: static;
+                width: auto;
+                height: auto;
+            }
+            .sidebar a {
+                display: inline-block;
+                margin: 8px 15px 8px 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                overflow-wrap: break-word;
+            }
+
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -159,7 +183,7 @@
 
         <section id="overview">
             <h2 class="section-title">Project Overview</h2>
-            <p>I created and delivered an enterprise-wide Microsoft 365 training. This training was offered to the entire organization and consisted of learners from a variety of roles and departments. A key theme across the organization was that team members had access to a wide range of Microsoft 365 tools, but lacked clarity on when and how to use them effectively. There were also a significant differences in understanding between teammates in corporate versus retail roles.</p>
+            <p>I created and delivered an enterprise-wide Microsoft 365 training. This training was offered to the entire organization and consisted of learners from a variety of roles and departments. A key theme across the organization was that team members had access to a wide range of Microsoft 365 tools, but lacked clarity on when and how to use them effectively. There were also significant differences in understanding between teammates in corporate versus retail roles.</p>
             <p>This project addressed this gap by designing and delivering a targeted, full-day learning experience, open to all employees, which focused on providing hands-on experience, improving confidence, and enabling more efficient day-to-day workflows across customer-facing and support teams. The workshop was intentionally positioned as an entry-point experience — helping learners orient themselves within the Microsoft 365 ecosystem before pursuing deeper, role-specific training.</p>
         </section>
 
@@ -221,7 +245,7 @@
                 <p><strong>Teams</strong>, <strong>Outlook</strong>, and <strong>Forms</strong> covered as a package to show how communication, feedback, and coordination-related tools complement each other in daily work.</p>
 
                 <h4>🤖 AI & Automation</h4>
-                <p><strong>Copilot AI</strong> and <strong>Power Apps</strong> introduced as practical productivity accelerators — connecting familiar workflows with emerging capabilities for automation and intelligent assistance. PowerApps were introduced in a brief session that focused on demonstrating a relatively simple "app" learners could re-create. Copilot AI was featured in its own session, in which we discussed the foundations of effective prompting and provided hands-on learning opportunities to teammates, encouraging them to customize the sample prompts we demonstrated to fit their role(s).</p>
+                <p><strong>Copilot AI</strong> and <strong>Power Apps</strong> introduced as practical productivity accelerators — connecting familiar workflows with emerging capabilities for automation and intelligent assistance. Power Apps were introduced in a brief session that focused on demonstrating a relatively simple "app" learners could re-create. Copilot AI was featured in its own session, in which we discussed the foundations of effective prompting and provided hands-on learning opportunities to teammates, encouraging them to customize the sample prompts we demonstrated to fit their role(s).</p>
 
                 <h4>📝 Knowledge & Content Management</h4>
                 <p><strong>OneNote</strong>, <strong>Loop</strong>, and <strong>Excel</strong> explored as tools for capturing, organizing, and analyzing information — rounding out a complete picture of the Microsoft 365 ecosystem.</p>
@@ -254,7 +278,7 @@
                 <li><strong>Data-Informed Iteration:</strong> Used pilot session feedback and registration data to guide content refinement and decisions around future virtual offerings.</li>
             </ul>
 
-            <p><strong>Final Result:</strong> The Microsoft 365 Sampler workshop successfully addressed a widespread digital fluency gap, giving teammates the awareness and confidence to navigate the tools already available to them — and a clear path to building deeper skills over time. The phased pilot approach validated demand and set the foundation for broader, scalable delivery.</p>
+            <p><strong>Final Result:</strong> The "Microsoft 365 Sampler" workshop successfully addressed a widespread digital fluency gap, giving teammates the awareness and confidence to navigate the tools already available to them — and a clear path to building deeper skills over time. The phased pilot approach validated demand and set the foundation for broader, scalable delivery.</p>
         </section>
     </main>
 
