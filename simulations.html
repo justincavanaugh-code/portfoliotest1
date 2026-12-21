@@ -101,6 +101,16 @@
             margin-top: -10px;
             margin-bottom: 20px;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -131,7 +141,7 @@
 
         <section id="overview">
             <h2 class="section-title">Project Overview</h2>
-            <p>This project addressed a major need for my employer. New hires and first-time users of critical internal applications (CRM, banking, etc.) faced a significant onboarding challenge: the organization was unable to provide access to test or sandbox environments at scale. As a result, the very first time learners interacted with these systems was in the live production environment — a situation with obvious risks. In addition, the organization was about to begin a merger, so the need to provide hands-on training - urgently and at scale - had become more urgent.</p>
+            <p>This project addressed a major need for my employer. New hires and first-time users of critical internal applications (CRM, banking, etc.) faced a significant onboarding challenge: the organization was unable to provide access to test or sandbox environments at scale. As a result, the very first time learners interacted with these systems was in the live production environment — a situation with obvious risks. In addition, the organization was about to begin a merger, so the need to provide hands-on training — urgently and at scale — had become more urgent.</p>
             <p>As a result, I created a series of fully interactive, simulation-based training programs built in Articulate Storyline 360. The course gave learners hands-on, realistic practice with the most important workflows — without ever touching the live system. Moreover, it alleviated the need for IT to devote resources to granting access to test environments.</p>
             <p>In partnership with SMEs and leaders, scenarios were selected that represented the most error-prone and high-stakes tasks, especially for new users. I worked closely with SMEs to record these scenarios and produce them into fully realized simulations using Articulate 360. After several rounds of iteration, development and testing, the simulations were packaged as programs and published to the company's LMS.</p> 
             
@@ -151,9 +161,9 @@
                 <ul>
                     <li><strong>Hint captions suppressed:</strong> Storyline's default hover-to-reveal hints were disabled. Instead, I added clear, customized instructions that were provided upfront so learners didn't have to hunt for answers.</li>
                     <li><strong>Correct layer suppressed:</strong> When learners clicked the right answer, the simulation simply advanced — no interruption, reinforcing the feeling of actually using the system.</li>
-                    <li><strong>Incorrect layer customized:</strong> Instead of Storyline's generic error message, I added custom a feedback layer so that learners received specific, targeted feedback explaining what to do differently.</li>
+                    <li><strong>Incorrect layer customized:</strong> Instead of Storyline's generic error message, I added a custom feedback layer so that learners received specific, targeted feedback explaining what to do differently.</li>
                     <li><strong>Hotspots expanded:</strong> Click targets were customized beyond Storyline 360 defaults to accommodate natural variation and reduce unintentional incorrect responses.</li>
-                    <li><strong>Timed highlight boxes:</strong> On slides where additional guidance was needed, highlight boxes and callouts appeared after a strategically-timed delay — giving learners a moment to attempt the step independently before the hint surfaced.</li>
+                    <li><strong>Timed highlight boxes:</strong> On slides where additional guidance was needed, highlight boxes and callouts appeared after a strategically timed delay — giving learners a moment to attempt the step independently before the hint surfaced.</li>
                 </ul>
 
                 <h4>Phase 3: Typing &amp; Input Strategy</h4>
@@ -188,7 +198,7 @@
         <section id="outcomes">
             <h2 class="section-title">Outcomes &amp; Skills Demonstrated</h2>
             <ul>
-                <li><strong>Teaching Storyline:</strong>Another long-term "win" was that I took the opportunity to teach other members of my team how to use Storyline 360, with a focus on re-creating the workflow we'd built for these types of simulations. As a result, members of my team were empowered as a result of this project.</li>
+                <li><strong>Teaching Storyline:</strong> Another long-term "win" was that I took the opportunity to teach other members of my team how to use Storyline 360, with a focus on re-creating the workflow we'd built for these types of simulations. Members of my team were empowered as a result of this project.</li>
                 <li><strong>Needs Analysis &amp; SME Partnership:</strong> Worked directly with subject matter experts to identify the highest-impact scenarios, grounding the course in actual performance gaps rather than a general feature tour. The desired result was achieved: a measurable decrease in common and high-stakes errors.</li>
                 <li><strong>Articulate Storyline 360 — Advanced Development:</strong> Applied deep knowledge of Storyline's trigger logic, layer management, hotspot configuration, and player customization to build a polished, production-ready course.</li>
                 <li><strong>Instructional Design Decision-Making:</strong> Made deliberate choices around typing strategy, hint suppression, feedback specificity, and navigation design — all tied back to clear learning objectives that focused on the most critical skills.</li>
@@ -201,7 +211,7 @@
         
                         <section id="demo">
             <h2 class="section-title">Demo Video</h2>
-            <p>The video below provides a narrarted walk through of the development process and key design decisions described in this summary. <strong>Please note</strong>: even though all visible information was created solely for testing purposes, a significant amount of on-screen content has been intentionally obscured to remove proprietary information. The version of the course in the video was copied and re-created specifically to demonstrate significant development and design decisions. It was created and shared with permission.</p>
+            <p>The video below provides a narrated walkthrough of the development process and key design decisions described in this summary. <strong>Please note</strong>: even though all visible information was created solely for testing purposes, a significant amount of on-screen content has been intentionally obscured to remove proprietary information. The version of the course in the video was copied and re-created specifically to demonstrate significant development and design decisions. It was created and shared with permission.</p>
             <div class="video-wrapper">
                 <iframe
                     src="https://www.youtube.com/embed/SwjcHbD4XWs"
