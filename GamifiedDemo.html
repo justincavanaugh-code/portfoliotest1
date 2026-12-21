@@ -218,6 +218,39 @@
             margin: 20px 0;
         }
         .callout strong { color: #2980b9; }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+
+            .sidebar {
+                position: static;
+                width: auto;
+                height: auto;
+            }
+            .sidebar a {
+                display: inline-block;
+                margin: 8px 15px 8px 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                overflow-wrap: break-word;
+            }
+
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+
+            /* Page-specific additions */
+            .featured-demo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .iteration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -253,10 +286,10 @@
     <section id="overview">
         <h2 class="section-title">Project Overview</h2>
         <p>
-            I was inspired by a session on <strong>vibe-coding</strong> at the 2026 Association for Talent Development Conference ("ATD26"). First, I was pleased to discover that I had <em>already</em> been "vibe coding": collaborating with AI to generate and refine code, and then customizing the code to generate output. But the session's live demonstration also taught me about several capabilities I had not considered. For example, the demonstration showed a fully functional gamified learning object being built and published in real time - with AI assistance — with no dedicated authoring tool, no SCORM package, and no LMS. The session challenged me to rethink how digital learning experiences can be created and distributed.
+            I was inspired by a session on <strong>vibe-coding</strong> at the 2026 Association for Talent Development Conference ("ATD26"). First, I was pleased to discover that I had <em>already</em> been "vibe coding": collaborating with AI to generate and refine code, and then customizing the code to generate output. But the session's live demonstration also taught me about several capabilities I had not considered. For example, the demonstration showed a fully functional gamified learning object being built and published in real time — with AI assistance — with no dedicated authoring tool, no SCORM package, and no LMS. The session challenged me to rethink how digital learning experiences can be created and distributed.
         </p>
         <p>
-            I left the session with a clear goal: expand my use of vibe-coding to replicate the demonstration, both in my home lab and in my work. I also used this project as an opportunity to include several concepts that were major themes of the overall ATD conference including: gamification, individualized learning experiences and cohort-inspired learning. The result was a series of progressively enhanced proof-of-concepts, each building on the last, and culminating in a gamified learning experience deployable from a simple website.
+            I left the session with a clear goal: expand my use of vibe-coding to replicate the demonstration, both in my home lab and in my work. I also used this project as an opportunity to include several concepts that were major themes of the overall ATD conference including gamification, individualized learning experiences and cohort-inspired learning. The result was a series of progressively enhanced proof-of-concepts, each building on the last, and culminating in a gamified learning experience deployable from a simple website.
         </p>
         <div class="callout">
             <strong>Note on content:</strong> The subject matter within the demo is intentionally generic (trivia-style questions). The goal was to demonstrate <em>structure and mechanics</em> without using proprietary or company-specific content.
@@ -331,7 +364,7 @@
             <p>During the iteration process, I edited the generated code directly while occasionally consulting AI as a technical advisor. Each round of editing deepened my understanding of the codebase. (And, although not my primary goal, helped develop my code-writing capabilities.)</p>
 
             <h4>Phase 4: Agile Iteration</h4>
-            <p>Rather than treating any single version as final product, I published each iteration publicly and used the experience of interacting with the working product to drive the next round of improvements. As I reviewed each iteration, I continued to identify areas to improve as well as features I had not originally considered.</p>
+            <p>Rather than treating any single version as a final product, I published each iteration publicly and used the experience of interacting with the working product to drive the next round of improvements. As I reviewed each iteration, I continued to identify areas to improve as well as features I had not originally considered.</p>
         </div>
     </section>
 
@@ -339,7 +372,7 @@
     <section id="iterations">
         <h2 class="section-title">Agile Iterations: From POC to Product</h2>
         <p>
-            For more than a decade, I have been a strong proponent of Agile methodologies. For this project especially, I embraced the concept of <strong>"shipping" early and iterating often</strong>. In showcasing this project, I thought it was important to demonstrate some early, less-impressive versions of the output. Because in the spirit of Agile, the final version was the direct result of the earlier POCs. Each version below essentially represents a sprint — a publishable artifact that demonstrated progress and informed the next build.
+            For more than a decade, I have been a strong proponent of Agile methodologies. For this project especially, I embraced the concept of <strong>"shipping" early and iterating often</strong>. In showcasing this project, I thought it was important to demonstrate some early, less-impressive versions of the output, because in the spirit of Agile, the final version was the direct result of the earlier POCs. Each version below essentially represents a sprint — a publishable artifact that demonstrated progress and informed the next build.
         </p>
 
         <div class="timeline">
@@ -353,7 +386,7 @@
             </div>
             <div class="timeline-item">
                 <h4>Sprint 3 → Slide-Based Flow &amp; Final Polish</h4>
-                <p>Restructured the experience into a true slide-by-slide flow mirroring a conventional eLearning course. Added prior-knowledge selection at entry, integrated the leaderboard into each question slide, and produced a more polished interface. Although functionality remained the primary objective, this iteration included some miminal aesthetic enhancements.</p>
+                <p>Restructured the experience into a true slide-by-slide flow mirroring a conventional eLearning course. Added prior-knowledge selection at entry, integrated the leaderboard into each question slide, and produced a more polished interface. Although functionality remained the primary objective, this iteration included some minimal aesthetic enhancements.</p>
             </div>
         </div>
 
