@@ -90,6 +90,30 @@
             color: #3498db;
             font-weight: bold;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+
+            .sidebar {
+                position: static;
+                width: auto;
+                height: auto;
+            }
+            .sidebar a {
+                display: inline-block;
+                margin: 8px 15px 8px 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                overflow-wrap: break-word;
+            }
+
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -164,7 +188,7 @@
                 <p>A plain-language prompting framework was embedded into demos and practice time, giving learners a memorable, approachable tool for structuring their AI interactions without feeling constrained by rigid rules. (As a proprietary element, the specific framework is not included in this summary.) </p>
 
                 <h4>Normalized Iteration</h4>
-                <p>Intentional use of imperfect examples helped normalize trial-and-error, reinforcing that experimenting and refining prompts is expected and preferable way to learn.</p>
+                <p>Intentional use of imperfect examples helped normalize trial-and-error, reinforcing that experimenting and refining prompts is an expected and preferable way to learn.</p>
 
                 <h4>Dual Facilitation Model</h4>
                 <p>Dual facilitation roles allowed one facilitator to manage live demos while the other handled real-time learner questions concurrently, ensuring a smooth experience even as participants explored at different paces.</p>
@@ -177,7 +201,7 @@
         <section id="governance">
             <h2 class="section-title">Leadership Partnership & Governance Alignment</h2>
             <p>
-                Throughout development, we consulted regularly with leadership and key stakeholders to ensure the training aligned with organizational standards, AI governance expectations, and internal policies for responsible use. These check-ins helped validate positioning, refine examples, and ensure consistent messaging around accuracy review, appropriate data handling, and the role of human judgment in the use of AI. We also worked with Organizational Development to align the content to an introductory eLearning module.
+                Throughout development, we consulted regularly with leadership and key stakeholders to ensure the training aligned with organizational standards, AI governance expectations, and internal policies for responsible use. These check-ins helped validate positioning, refine examples, and ensure consistent messaging around accuracy review, appropriate data handling, and the role of human judgment in the use of AI. We also worked with Organizational Development to align the content with an introductory eLearning module.
             </p>
 
             <div class="highlight-box">
@@ -214,7 +238,7 @@
             <p><strong>What This Project Demonstrates:</strong> Extensive experience designing enterprise-ready AI learning, partnering across teams to meet governance requirements, and translating emerging technology into approachable, practical learning experiences — built around measurement, iteration, and real-world learner needs.</p>        
 
             <div class="case-study">
-                <p><strong>NOTE:</strong> no company-specific proprietary information, images or content was referenced in this project summary.</p>
+                <p><strong>NOTE:</strong> No company-specific proprietary information, images or content was referenced in this project summary.</p>
             </div>
         </section>
     </main>
