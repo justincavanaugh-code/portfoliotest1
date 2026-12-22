@@ -75,6 +75,16 @@
             border-radius: 5px;
             margin: 10px 0;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -105,7 +115,7 @@
             <h2 class="section-title">Project Overview</h2>
             <p>This project involved modernizing "end-of-life" Chromebook hardware by bypassing proprietary, hardened security ecosystems. Unlike standard OS migrations, this required decoupling Google's "Read-Only" firmware and physical write-protection (WP) locks to transform a restricted device into a high-performance Linux workstation.</p>
             
-            <p>Among the projects summarized in this portfolio, this one is probably least applicable to my current or future job-related responsibilties. However, it's a project I'm extremely proud of because it was an ultimately successful attempt on my part to take on a project in an area where I am not comfortable. It was also somewhat risky in the sense that I could have "bricked" one of my own laptops if I failed. I'm also especially proud of this project because it represents how the use of AI can allow a person to venture into an unfamiliar domain and not only learn something new, but find success.</p>
+            <p>Among the projects summarized in this portfolio, this one is probably least applicable to my current or future job-related responsibilities. However, it's a project I'm extremely proud of because it was an ultimately successful attempt on my part to take on a project in an area where I am not comfortable. It was also somewhat risky in the sense that I could have "bricked" one of my own laptops if I failed. I'm also especially proud of this project because it represents how the use of AI can allow a person to venture into an unfamiliar domain and not only learn something new, but find success.</p>
             
         </section>
 
@@ -128,7 +138,7 @@
                 <p>Utilized the Linux shell and utilities like <code>flashrom</code> and <code>crossystem</code> to poll motherboard status registers. This phase focused on overcoming "locked" states that persisted even after physical modifications.</p>
                 
                 <h4>Phase 3: OS Migration</h4>
-                <p>Successfully flashed custom UEFI firmware (MrChromebox) and transitioned the system to a lightweight, open-source Linux operating system. (Which I have since updated a second time.)</p>
+                <p>Successfully flashed custom UEFI firmware (MrChromebox) and transitioned the system to a lightweight, open-source Linux operating system (which I have since updated a second time).</p>
             </div>
         </section>
 
