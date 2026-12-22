@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Made a Video Game! | Justin Cavanaugh Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS maintained from model page for visual consistency */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+        }
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            box-sizing: border-box;
+        }
+        .sidebar a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin: 15px 0;
+        }
+        .sidebar a:hover { color: white; }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            max-width: 900px;
+        }
+        .project-header {
+            border-bottom: 3px solid #3498db;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+        .method-box {
+            background: #f4f7f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .tool-tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+        .case-study {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            font-style: italic;
+        }
+        .terminal-text {
+            background: #222;
+            color: #00ff00;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .play-button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .play-button:hover { background: #2c3e50; }
+        .hashtags { color: #3498db; margin-top: 40px; }
+
+        /* Stack the sidebar on top for small screens */
+        @media (max-width: 700px) {
+            body { display: block; }
+            .sidebar { position: static; width: 100%; height: auto; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Portfolio</h2>
+        <a href="index.html">← Back to Projects</a>
+        <hr>
+        <a href="#overview">Overview</a>
+        <a href="#technical-details">How I Built It</a>
+        <a href="#challenges">The Challenge</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#play">Play the Game</a>
+    </nav>
+
+    <main class="main-content">
+        <header class="project-header">
+            <h1>I Made a Video Game!</h1>
+            <p><strong>Role:</strong> Designer and Builder, with AI as my learning partner</p>
+            <p><strong>Key Concepts:</strong>
+                <span class="tool-tag">Agile</span>  <span class="tool-tag">AI</span>  <span class="tool-tag">Development</span
+            </p>
+        </header>
+
+        <section id="overview">
+            <h2 class="section-title">Project Overview</h2>
+            <p>I'm not a game developer. However, as an L&amp;D professional, I believe this is a good example of what AI can help us accomplish as a learning partner.</p>
+            <p>After several home lab projects involving coding, I started wondering: could I create my own video game? Turns out, the answer is yes.</p>
+            <p>To be clear, the game is a small prototype. It looks like something from 1984. A real game developer probably wouldn't be impressed. Still, it works!</p>
+        </section>
+
+        <section id="technical-details">
+            <h2 class="section-title">How I Built It</h2>
+
+            <div class="terminal-text">
+                &gt; Could I create my own video game?<br>
+                &gt; Answer: YES
+            </div>
+
+            <div class="method-box">
+                <h4>Proof of Concept Phase</h4>
+                <p>I started with a single screen that lasted about 10 seconds. I began by determining how much time, effort and code were required to build a very small, but working, POC.</p>
+                
+                <h4>Iterative Development Phases</h4>
+                <p>During the development process, I created three small video POCs, each featuring a different style/genre. With AI as my consultant, I eventually selected the "Jumpman" as the POC best suited to expand.</p>
+
+                <h4>Build Out Phase</h4>
+                <p>I gradually figured out how to incorporate music, levels, enemies, and obstacles. I created multiple iterations of the game. With each iteration I added an additional components, helping me to gradually test the POC and expand my knowledge.</p>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2 class="section-title">Key Challenge</h2>
+            <div class="case-study">
+                <p><strong>The Hurdle:</strong> I'm not a game developer.</p>
+                <p><strong>The Fix:</strong> Each new feature became an opportunity to learn something I hadn't known how to do before.</p>
+            </div>
+        </section>
+
+        <section id="outcomes">
+            <h2 class="section-title">Outcomes &amp; Skills</h2>
+            <ul>
+                <li><strong>Learning with AI:</strong> Used AI as a learning partner to build skills one feature at a time.</li>
+                <li><strong>Game prototyping:</strong> Incorporated music, levels, enemies, and obstacles into a working game.</li>
+            </ul>
+
+            <p><strong>Final Result:</strong> While a video game prototype isn't directly applicable to my day-to-day work, this experiment demonstrates how AI can help close the gap between curiosity and developing a new skill, far faster than I expected. Claude didn't make the design decisions for me, but it helped me learn how to build a prototype in an area I wouldn't have imagined attempting not that long ago.</p>
+        </section>
+
+        <section id="play">
+            <h2 class="section-title">Project Output</h2>
+            <p>As for my prototype, you can give it a try below:</p>
+            <p><em>Note: It will open on a phone, but you'll need a keyboard or controller to actually play.</em></p>   
+            <p><a class="play-button" href="LINK" target="_blank" rel="noopener">▶ Play the Game</a></p>
+
+        </section>
+    </main>
+
+</body>
+</html>
