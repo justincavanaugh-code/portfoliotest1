@@ -138,6 +138,16 @@
         .external-link-btn::after {
             content: " ↗";
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -151,6 +161,7 @@
         <a href="#admin-experience">Administrative Side</a>
         <a href="#impact">Strategic Impact</a>
         <a href="#outcomes">Outcomes & Reflection</a>
+        <a href="#demo">Demo Video</a>
     </nav>
 
     <main class="main-content">
@@ -168,7 +179,7 @@
 
         <section id="overview">
             <h2 class="section-title">Project Overview</h2>
-            <p>This project involved designing and implementing a micro-credentialing program as part of the University of Nebraska's re-launch of their non-credit learning management system, <strong>NU Advance</strong>. The initiative was driven by a belief that verifiable, portable digital credentials could meaningfully serve non-traditional learners pursuing professional development.</p>
+            <p>This project involved designing and implementing a micro-credentialing program as part of the University of Nebraska's re-launch of its non-credit learning management system, <strong>NU Advance</strong>. The initiative was driven by a belief that verifiable, portable digital credentials could meaningfully serve non-traditional learners pursuing professional development.</p>
             <p>The core goal was to support micro-learning opportunities while ensuring that credentials are <strong>verifiable, portable, and meaningful in professional contexts</strong>. The program was built on focus group research that helped identify what learners and employers actually needed from a credentialing system.</p>
 
             <div class="highlight-box">
@@ -182,7 +193,7 @@
             <p>The <strong>"Badgr"</strong> platform (since re-branded) was selected because it closely aligned with criteria identified in focus group research. Stakeholders emphasized that credentials needed to be verifiable, digitally authentic, and under the control of the learner — not locked to the issuing institution. Rich metadata was also a priority, enabling credentials to be meaningfully shared with employers.</p>
 
             <div class="method-box">
-                <h4>The Badger Backpack</h4>
+                <h4>The Badgr Backpack</h4>
                 <p>The learner experience centered on the <strong>Badgr Backpack</strong> — a personal dashboard where earned badges are stored and managed. Learners can organize badges by issuer, search by name, and access full verification details. Each badge displays not just its visual mark, but also the issuing organization, award date, recipient, and embedded metadata describing exactly what was done to earn the credential.</p>
 
                 <h4>Structured Pathways &amp; Stackable Learning</h4>
@@ -205,18 +216,18 @@
                 <p>Issuers can be structured to mirror institutional needs. At a university, that might mean separate issuers by campus, college, or department; within a business, different departments or training teams can issue specific credentials. Each issuer manages its own badges and pathways while remaining part of the larger ecosystem.</p>
 
                 <h4>Badge Creation</h4>
-                <p>Creating a badge involves defining its visual identity, description, issuing authority, earning criteria, and optional expiration settings. Administrators can also include narrative descriptions and additional evidence links, ensuring that credentials represent documented achievement rather than symbolic recognition. Initial badge designs were created using Badger's built-in design tool, and as the program grew, we collaborated with marketing to develop custom designs.</p>
+                <p>Creating a badge involves defining its visual identity, description, issuing authority, earning criteria, and optional expiration settings. Administrators can also include narrative descriptions and additional evidence links, ensuring that credentials represent documented achievement rather than symbolic recognition. Initial badge designs were created using Badgr's built-in design tool, and as the program grew, we collaborated with marketing to develop custom designs.</p>
 
                 <h4>Award Methods</h4>
                 <p>The platform supports multiple issuance workflows:</p>
                 <ul>
                     <li><strong>Individual awards</strong> — Admins or instructors can enter a learner's information and send a direct notification. This approach works well for smaller cohorts or customized achievements.</li>
                     <li><strong>Bulk CSV upload</strong> — The platform provides a template to eliminate formatting guesswork. Once uploaded and mapped, recipients automatically receive notification emails to claim their badge.</li>
-                    <li><strong>QR codes / claim codes</strong> — Administrators generate a code, embed it in a course, and control validity period or claim limits. Codes can be edited or deactivated at any time, balancing convenience with security.</li>
+                    <li><strong>QR codes / claim codes</strong> — Administrators generate a code, embed it in a course, and control the validity period or claim limits. Codes can be edited or deactivated at any time, balancing convenience with security.</li>
                 </ul>
 
                 <h4>Canvas LMS Integration</h4>
-                <p>The system integrated directly with the Canvas LMS via an LTI app. Instructors can add the Badger app to their courses, enabling badge issuance based on defined completion criteria. Implementation can occur at the course level or at a sub-account level, depending on the governance strategy. A key strength of the system was the ability to grant various degrees of permissions to instructors and issuers, ensuring appropriate oversight at every level.</p>
+                <p>The system integrated directly with the Canvas LMS via an LTI app. Instructors can add the Badgr app to their courses, enabling badge issuance based on defined completion criteria. Implementation can occur at the course level or at a sub-account level, depending on the governance strategy. A key strength of the system was the ability to grant various degrees of permissions to instructors and issuers, ensuring appropriate oversight at every level.</p>
             </div>
         </section>
 
@@ -252,23 +263,23 @@
             </div>
 
             <p><strong>Final Result:</strong> The integration of digital micro-credentials into NU Advance created a scalable framework for delivering meaningful credentials within a non-credit environment — one that aligns with the evolving expectations of professional learners and workforce development, and that I'm genuinely proud to have helped build.</p>
-            
-                <p>
-        <a href="https://online.nebraska.edu/non-credit-courses/" target="_blank" rel="noopener noreferrer">
-            Visit the Live NU Advance Platform →
-        </a>
-    </p>
-            
-<section id="demo">
-    <h2 class="section-title">Demo Video</h2>
-    <p>The video below provides a narrated walkthrough of the NU Advance micro-credentialing system, including a demonstration of learning pathways and the admin issuance workflow. <strong>Please note</strong>: All visuals use test data or my individual account; no proprietary information is displayed.</p>
-    <p>
-        <a href="https://www.youtube.com/watch?v=2C4H2UwVD2g" target="_blank" rel="noopener noreferrer">
-            ▶ Watch the Demo Video on YouTube
-        </a>
-    </p>
 
-</section>
+            <p>
+                <a class="external-link-btn" href="https://online.nebraska.edu/non-credit-courses/" target="_blank" rel="noopener noreferrer">
+                    Visit the Live NU Advance Platform
+                </a>
+            </p>
+        </section>
+
+        <section id="demo">
+            <h2 class="section-title">Demo Video</h2>
+            <p>The video below provides a narrated walkthrough of the NU Advance micro-credentialing system, including a demonstration of learning pathways and the admin issuance workflow. <strong>Please note</strong>: All visuals use test data or my individual account; no proprietary information is displayed.</p>
+            <p>
+                <a class="external-link-btn" href="https://www.youtube.com/watch?v=2C4H2UwVD2g" target="_blank" rel="noopener noreferrer">
+                    ▶ Watch the Demo Video on YouTube
+                </a>
+            </p>
+        </section>
         
     </main>
 
