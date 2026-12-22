@@ -104,6 +104,16 @@
             cursor: pointer;
             line-height: 1;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -124,7 +134,7 @@
             <h1>Self-Hosting a SIEM Dashboard</h1>
             <p><strong>Role:</strong> Security Engineer / SOC Analyst (Home Lab)</p>
             <p><strong>Tools:</strong> 
-                <span class="tool-tag">Cybsecurity</span>
+                <span class="tool-tag">Cybersecurity</span>
                 <span class="tool-tag">SOC</span>
                 <span class="tool-tag">Ubuntu Server</span>
                 <span class="tool-tag">Virtualization</span>
@@ -134,11 +144,11 @@
 
         <section id="overview">
             <h2 class="section-title">Project Overview</h2>
-            <p> In order to simulate an enterprise security operations environment and apply cybersecurity concepts, I installed and self-hosted a SIEM dashboard in my home technology lab. I enrolled multiple machines from my network into a centralized Wazuh manager — just as a SOC analyst would monitor a diverse fleet of corporate machines. By deliberately choosing endpoints - or "agents" - with different operating systems, hardware profiles, and usage patterns, I was able to generate varied, realistic security telemetry and practice a <strong>full cybersecurity analyst workflow: detection, triage, remediation, and reporting.</strong> </p>
+            <p> In order to simulate an enterprise security operations environment and apply cybersecurity concepts, I installed and self-hosted a SIEM dashboard in my home technology lab. I enrolled multiple machines from my network into a centralized Wazuh manager — just as a SOC analyst would monitor a diverse fleet of corporate machines. By deliberately choosing endpoints — or "agents" — with different operating systems, hardware profiles, and usage patterns, I was able to generate varied, realistic security telemetry and practice a <strong>full cybersecurity analyst workflow: detection, triage, remediation, and reporting.</strong> </p>
 
-            <p> With three active agents producing continuous event data, I could observe how security postures differ across operating system families, map observed behaviors, and benchmark each endpoint against industry compliance frameworks — all from a single dashboard. I limited the initial number of agents to ensure a manageable amount of data. Three machines from my home network were enrolled as Wazuh agents — including physical laptops and a production-style virtual server - to represent the variety of machines found at a company. </p>
+            <p> With three active agents producing continuous event data, I could observe how security postures differ across operating system families, map observed behaviors, and benchmark each endpoint against industry compliance frameworks — all from a single dashboard. I limited the initial number of agents to ensure a manageable amount of data. Three machines from my home network were enrolled as Wazuh agents — including physical laptops and a production-style virtual server — to represent the variety of machines found at a company. </p>
             
-            <p>This project involved configuring a containerized security architecture including the Wazuh Indexer, Manager, and Dashboard. Using several AI models as a learning partner, I successfully deployed a full-stack <strong>Wazuh SIEM dashboard</strong> within a virtualized Ubuntu server instance on a Windows host (using VMWare). After deployment, I performed comprehensive <strong>vulnerability assessments and triage across a multi-platform lab (Windows 10, Ubuntu Server, and Linux Mint)</strong>.</p>
+            <p>This project involved configuring a containerized security architecture including the Wazuh Indexer, Manager, and Dashboard. Using several AI models as learning partners, I successfully deployed a full-stack <strong>Wazuh SIEM dashboard</strong> within a virtualized Ubuntu server instance on a Windows host (using VMware). After deployment, I performed comprehensive <strong>vulnerability assessments and triage across a multi-platform lab (Windows 10, Ubuntu Server, and Linux Mint)</strong>.</p>
         </section>
 
 <!-- Image with caption -->
@@ -159,7 +169,7 @@
 
         <section id="triage">
             <h2 class="section-title">Enterprise Vulnerability Triage</h2>
-            <p>I used the SIEM dashboard to conduct a deep-dive analysis of the three agent hosts. After the successful deployment of Wazuh, I immediately began receiving detailed information on my network. At first I was alarmed at how many notifications I received. However, using AI as a learning partner to augment my cybersecurity certifications and training, I quickly began to learn the difference between theoretical analysis and what takes place when working with machines generating actual data - especially in my own network. My goal was to move beyond "scan and patch" and into professional risk categorization.</p>
+            <p>I used the SIEM dashboard to conduct a deep-dive analysis of the three agent hosts. After the successful deployment of Wazuh, I immediately began receiving detailed information on my network. At first, I was alarmed at how many notifications I received. However, using AI as a learning partner to augment my cybersecurity certifications and training, I quickly began to learn the difference between theoretical analysis and what takes place when working with machines generating actual data — especially in my own network. My goal was to move beyond "scan and patch" and into professional risk categorization.</p>
             
             <div class="method-box">
 
@@ -179,7 +189,7 @@
 </div>
                 
                 <h4>CVE Pattern Analysis</h4>
-                <p>I began by trianging and prioritizing vulnerabilities. I discovered that the majority were kernel-level vulnerabilities published within 14 days of the assessment, representing the "Patching Gap" where official vendor updates were not yet available.</p>
+                <p>I began by triaging and prioritizing vulnerabilities. I discovered that the majority were kernel-level vulnerabilities published within 14 days of the assessment, representing the "Patching Gap" where official vendor updates were not yet available.</p>
 
                 <h4>The Triage Framework</h4>
                 <ul>
@@ -232,7 +242,7 @@
         <section id="challenges">
             <h2 class="section-title">Technical Challenges</h2>
             <div class="case-study">
-                <p>This was actually the second time I had installed the Wazuh SIEM dashboard within my network. Initially, I'd deployed Wazuh using a Linux host machine utilizing KVM-based virtualization. I was able to login and even begin gathering data on my network. However, I eventually realized that VMWare on my Windows host was a more stable option in this case. Although this was an obstacle at first, it gave me a reason to gain additional experience with virtualization on a Windows host and VMWare. Previously, I'd almost exclusively used a Linux host/KVM for this type of project.</p>
+                <p>This was actually the second time I had installed the Wazuh SIEM dashboard within my network. Initially, I'd deployed Wazuh using a Linux host machine utilizing KVM-based virtualization. I was able to log in and even begin gathering data on my network. However, I eventually realized that VMware on my Windows host was a more stable option in this case. Although this was an obstacle at first, it gave me a reason to gain additional experience with virtualization on a Windows host and VMware. Previously, I'd almost exclusively used a Linux host/KVM for this type of project.</p>
             </div>
         </section>
         
@@ -263,7 +273,7 @@
     style="width: 100%; max-width: 700px;"
     onclick="document.getElementById('lightbox-wazuhvm').classList.add('active')">
   <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">
-    VMWare settings for the Wazuh virtual machine — click to expand
+    VMware settings for the Wazuh virtual machine — click to expand
   </figcaption>
 </figure>
 
@@ -299,10 +309,10 @@
 
             <p>Established a fully functional SIEM dashboard in my home environment, generating valuable ongoing cybersecurity experience, as well as a more secure home network.</p>
             
-            <p>This project was designed to mirror what an SOC analyst actually does on the job: not just install a tool, but use it to monitor a real (if small) network, hunt for threats, assess compliance posture, and reason carefully about risk. By spanning three different endpoint types — a Windows workstation, a Linux desktop, and an Ubuntu virtual server — my SIEM dashboard generated the kind of varied, realistic security data that helped me further develop my understanding of cybersecurity. 
+            <p>This project was designed to mirror what a SOC analyst actually does on the job: not just install a tool, but use it to monitor a real (if small) network, hunt for threats, assess compliance posture, and reason carefully about risk. By spanning three different endpoint types — a Windows workstation, a Linux desktop, and an Ubuntu virtual server — my SIEM dashboard generated the kind of varied, realistic security data that helped me further develop my understanding of cybersecurity. 
             </p>
 
-            <p>The most lasting takeaway was operational: I learned that vulnerability management is not a "zero-out game". I gained a taste of what it's like to formulate an accurate, defensible picture of risk — and that requires knowing the difference between a vulnerability you can fix today, one you must wait on, and even some risk you may choose to accept. From installing a SIEM dashboard on a virtual server to monitoring my network and actually implementing security patches, this was a valuable (and ongoing) experience. 
+            <p>The most lasting takeaway was operational: I learned that vulnerability management is not a "zero-out game." I gained a taste of what it's like to formulate an accurate, defensible picture of risk — and that requires knowing the difference between a vulnerability you can fix today, one you must wait on, and even a risk you may choose to accept. From installing a SIEM dashboard on a virtual server to monitoring my network and actually implementing security patches, this was a valuable (and ongoing) experience. 
             </p>             
             
 <figure style="text-align: center; margin: 20px 0;">
