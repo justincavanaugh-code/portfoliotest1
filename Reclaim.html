@@ -74,6 +74,16 @@
             border-radius: 5px;
             margin: 10px 0;
         }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            body { display: block; }
+            .sidebar { position: static; width: auto; height: auto; }
+            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
+            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+            img, video { max-width: 100%; height: auto; }
+            pre { overflow-x: auto; }
+        }
     </style>
 </head>
 <body>
@@ -156,7 +166,7 @@
             <h3>Key Learnings</h3>
             <p>Even though I had previously installed Linux on two of my laptops, I was surprised to find that a 15-year-old laptop running a lightweight Linux OS could perform deep-level forensic tasks that a modern Windows 11 machine could not easily replicate via standard GUI tools.</p>
             
-            <p><strong>Outcome:</strong> A previously obsolete laptop was re-purposed, helping me create a fleet of verified, forensically clean transfer media. Morever, I learned a great deal while establishing a repeatable workflow for handling untrusted hardware.</p>
+            <p><strong>Outcome:</strong> A previously obsolete laptop was repurposed, helping me create a fleet of verified, forensically clean transfer media. Moreover, I learned a great deal while establishing a repeatable workflow for handling untrusted hardware.</p>
         </section>
     </main>
 
