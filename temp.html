@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin Cavanaugh | Professional Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Core styles matched to project page template */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            display: flex;
+            background: #ffffff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.35em;
+            color: #fff;
+        }
+        .sidebar-subtitle {
+            color: #bdc3c7;
+            font-size: 0.85em;
+            margin: 0 0 18px 0;
+        }
+        .sidebar hr {
+            border: none;
+            border-top: 1px solid #3d5166;
+            margin: 12px 0;
+            width: 100%;
+        }
+        .sidebar a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            padding: 6px 10px;
+            border-radius: 5px;
+            transition: background 0.15s ease, color 0.15s ease;
+            font-size: 0.95em;
+        }
+        .sidebar a:hover,
+        .sidebar a.active-link {
+            color: #fff;
+            background: #34495e;
+        }
+        .sidebar-label {
+            font-size: 0.72em;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7f8c8d;
+            margin: 14px 0 4px 10px;
+        }
+        .sidebar-status {
+            margin-top: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78em;
+            background: #1f2d3b;
+            color: #2ecc71;
+            padding: 8px 10px;
+            border-radius: 5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px 48px;
+            max-width: 1120px;
+            width: calc(100% - 250px);
+        }
+        .project-header {
+            border-bottom: 3px solid #3498db;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+        }
+        .project-header h1 {
+            margin: 0 0 6px 0;
+            color: #2c3e50;
+            font-size: 2.1em;
+        }
+        .hero-tagline {
+            color: #3498db;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            font-size: 1.05em;
+        }
+        .hero-summary {
+            margin: 0 0 16px 0;
+            color: #444;
+            max-width: 780px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 14px;
+        }
+        .impact-stat {
+            display: inline-block;
+            background: #eaf4fb;
+            border: 1px solid #aed6f1;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin: 6px 8px 6px 0;
+            font-size: 0.92em;
+            color: #2c3e50;
+        }
+        .method-box {
+            background: #f4f7f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .method-box h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .about-layout {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .about-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+            flex-shrink: 0;
+        }
+        .tool-tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 4px;
+            margin-bottom: 5px;
+        }
+        .tool-tag.track-ld { background: #2980b9; }
+        .tool-tag.track-it { background: #16a085; }
+        .tool-tag.track-lab { background: #2c3e50; }
+        .tool-tag.track-hybrid { background: #5d6d7e; }
+
+        /* Filter Toolbar */
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0 10px 0;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            background: #f4f7f6;
+            color: #2c3e50;
+            border: 1px solid #ccd1d1;
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .filter-btn:hover {
+            border-color: #3498db;
+            color: #3498db;
+        }
+        .filter-btn.active {
+            background: #3498db;
+            color: #ffffff;
+            border-color: #3498db;
+        }
+        .search-input {
+            padding: 8px 14px;
+            border: 1px solid #ccd1d1;
+            border-radius: 20px;
+            font-size: 0.9em;
+            width: 240px;
+            max-width: 100%;
+            font-family: inherit;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        .track-description {
+            font-size: 0.92em;
+            color: #4a5568;
+            background: #eaf4fb;
+            border-left: 4px solid #3498db;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            margin: 0 0 20px 0;
+        }
+
+        /* Project Grid & Cards */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .project-card {
+            background: #f4f7f6;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-2px);
+            border-color: #3498db;
+            box-shadow: 0 6px 16px rgba(44, 62, 80, 0.08);
+        }
+        .project-card.hidden {
+            display: none;
+        }
+        .card-thumb {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 12px;
+            background: #e9ecef;
+        }
+        .card-category {
+            font-size: 0.74em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #7f8c8d;
+            margin-bottom: 4px;
+        }
+        .project-card h3 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+            font-size: 1.08em;
+            line-height: 1.3;
+        }
+        .project-card p {
+            margin: 0 0 12px 0;
+            font-size: 0.89em;
+            color: #444;
+            flex-grow: 1;
+        }
+        .card-tags {
+            margin-bottom: 12px;
+        }
+        .card-link {
+            display: inline-block;
+            color: #2980b9;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-decoration: none;
+            margin-top: auto;
+        }
+        .card-link:hover {
+            color: #1a5276;
+            text-decoration: underline;
+        }
+        .empty-state {
+            display: none;
+            padding: 24px;
+            text-align: center;
+            background: #f4f7f6;
+            border: 1px dashed #bdc3c7;
+            border-radius: 8px;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* MOBILE FIX (preserved from your template update) */
+        @media (max-width: 768px) {
+            body {
+                display: block;
+            }
+            .sidebar {
+                position: static;
+                width: auto;
+                height: auto;
+                padding: 16px 20px;
+            }
+            .sidebar a {
+                display: inline-block;
+                margin: 6px 10px 6px 0;
+                padding: 5px 8px;
+            }
+            .sidebar-label,
+            .sidebar-status,
+            .sidebar hr {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+                overflow-wrap: break-word;
+            }
+            .about-layout {
+                flex-direction: column;
+                align-items: center;
+                text-align: left;
+            }
+            .filter-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-input {
+                width: 100%;
+            }
+            img, video {
+                max-width: 100%;
+                height: auto;
+            }
+            pre {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar" aria-label="Portfolio navigation">
+        <h2>Justin Cavanaugh</h2>
+        <p class="sidebar-subtitle">Portfolio & Projects</p>
+        <hr>
+
+        <div class="sidebar-label">Sections</div>
+        <a href="#top" class="active-link">Overview</a>
+        <a href="#projects">All Projects (15)</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact</a>
+
+        <div class="sidebar-label">Filter by Track</div>
+        <a href="#projects" data-sidebar-filter="ld">L&D (8)</a>
+        <a href="#projects" data-sidebar-filter="it">IT & Cybersecurity (5)</a>
+        <a href="#projects" data-sidebar-filter="lab">Applied Tech Lab (7)</a>
+
+        <div class="sidebar-label">Connect</div>
+        <a href="https://www.linkedin.com/in/justin-cavanaugh-132932120/" target="_blank" rel="noopener noreferrer">LinkedIn Profile →</a>
+
+        <div class="sidebar-status">[Status] 15 Projects · 3 Tracks</div>
+    </nav>
+
+    <main class="main-content" id="top">
+
+        <!-- Hero Header -->
+        <header class="project-header">
+            <h1>Hi, I'm Justin Cavanaugh</h1>
+            <p class="hero-tagline">L&D and Technology Professional • 15 Projects across 3 Strategic Tracks</p>
+            <p class="hero-summary">
+                A versatile professional with experience & credentials in learning & development, AI prompting, Agile methodology, teaching and cybersecurity. Use the track filters below to jump straight to the work most relevant to you.
+            </p>
+            <div>
+                <span class="impact-stat"><strong>15</strong> Projects</span>
+                <span class="impact-stat"><strong>3</strong> Strategic Tracks</span>
+                <span class="impact-stat"><strong>Enterprise & Self-Hosted</strong> Builds</span>
+            </div>
+        </header>
+
+        <!-- Filterable Project Directory -->
+        <section id="projects">
+            <h2 class="section-title">Project Directory</h2>
+
+            <div class="filter-toolbar">
+                <div class="filter-tabs" role="tablist" aria-label="Project categories">
+                    <button class="filter-btn active" data-filter="all">All Projects (15)</button>
+                    <button class="filter-btn" data-filter="ld">L&D (8)</button>
+                    <button class="filter-btn" data-filter="it">IT & Cybersecurity (5)</button>
+                    <button class="filter-btn" data-filter="lab">Applied Tech Lab (7)</button>
+                </div>
+                <input type="search" id="projectSearch" class="search-input" placeholder="Search title, tool, or skill..." aria-label="Search projects">
+            </div>
+
+            <p class="track-description" id="trackDescription">
+                Showing all <strong>15 unique projects</strong> in order across Learning & Development, IT & Cybersecurity, and Applied Tech Lab. Some cross-disciplinary builds appear under more than one track.
+            </p>
+
+            <!-- Cards ordered 1–15 per your uploaded layout -->
+            <div class="project-grid" id="projectGrid">
+
+                <!-- 1. AI training (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/C4B5FD/FFFFFF?text=AI+Training" alt="AI Training" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>Created an enterprise AI training program</h3>
+                    <p>Summarizes the development and implementation of an enterprise-wide AI training program, from pre-assessment through metrics-based post-assessment.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">AI</span>
+                        <span class="tool-tag track-ld">Copilot</span>
+                        <span class="tool-tag track-ld">Instructional Design</span>
+                        <span class="tool-tag track-ld">Compliance</span>
+                        <span class="tool-tag track-ld">Prompting</span>
+                    </div>
+                    <a href="AItraining.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 2. Gamification (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/3B82F6/FFFFFF?text=Gamification" alt="Gamification" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>Gamified eLearning</h3>
+                    <p>This project demonstrates gamification, vibe-coding with AI and creating & publishing digital learning experiences without relying on an authoring tool or an LMS.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">AI-Assisted (Vibe-Coding)</span>
+                        <span class="tool-tag track-ld">HTML/CSS/JavaScript</span>
+                        <span class="tool-tag track-ld">Gamification</span>
+                        <span class="tool-tag track-ld">Agile</span>
+                        <span class="tool-tag track-ld">ATD 26</span>
+                    </div>
+                    <a href="GamifiedDemo.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 3. Office 365 (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/A78BFA/FFFFFF?text=Office+365" alt="Office 365" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>Office 365 training</h3>
+                    <p>Created and delivered an enterprise-wide Office 365 training. Partnered with leadership and Information Technology on metrics, content and design & delivery.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">OneDrive</span>
+                        <span class="tool-tag track-ld">SharePoint</span>
+                        <span class="tool-tag track-ld">CoPilot AI</span>
+                        <span class="tool-tag track-ld">Teams</span>
+                        <span class="tool-tag track-ld">Office 365</span>
+                    </div>
+                    <a href="Office365workshop.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 4. Simulations (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/A78BFA/FFFFFF?text=Simulations" alt="Simulations" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>Storyline 360 Simulations</h3>
+                    <p>This project consisted of a series software simulations I created using Storyline 360. Summary includes how a critical need was met by customizing Storyline's innate "sim" functionality for this project.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">Storyline 360</span>
+                        <span class="tool-tag track-ld">Articulate 360</span>
+                        <span class="tool-tag track-ld">eLearning</span>
+                        <span class="tool-tag track-ld">LMS</span>
+                    </div>
+                    <a href="simulations" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 5. Self hosted LMS (L&D + Applied Tech Lab) -->
+                <article class="project-card" data-category="ld lab">
+                    <img src="https://placehold.co/400x250/A78BFA/FFFFFF?text=Self-hosted+LMS" alt="Self-hosted learning management system" class="card-thumb">
+                    <div class="card-category">L&D • Applied Tech Lab</div>
+                    <h3>Created and self-hosted a Learning Management System</h3>
+                    <p>I self-host an enterprise-grade learning management system on my home network, facilitating opportunities to develop my authoring, LMS admin and network engineering knowledge in a virtual environment.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-hybrid">LMS Admin</span>
+                        <span class="tool-tag track-hybrid">Moodle</span>
+                        <span class="tool-tag track-hybrid">Virtualization</span>
+                        <span class="tool-tag track-hybrid">Server Management</span>
+                    </div>
+                    <a href="Moodle.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 6. Digital Badges (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/C4B5FD/FFFFFF?text=Digital+Badges" alt="Digital Badges" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>LMS: Digital Badging</h3>
+                    <p>Summarizes my work on the re-launch of the University of Nebraska's "NU Advance" external learning management system to feature a digital badging program and professional learning credentials and pathways.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">Digital Badges</span>
+                        <span class="tool-tag track-ld">Pathways</span>
+                        <span class="tool-tag track-ld">LMS</span>
+                        <span class="tool-tag track-ld">Micro-credentials</span>
+                    </div>
+                    <a href="NUadvance" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 7. CyberProjects (Google cert) (IT & Cybersecurity + Applied Tech Lab) -->
+                <article class="project-card" data-category="it lab">
+                    <img src="https://placehold.co/400x250/A78BFA/FFFFFF?text=Beyond+Certification" alt="Beyond Certification" class="card-thumb">
+                    <div class="card-category">IT & Cybersecurity • Applied Tech Lab</div>
+                    <h3>An Unexpected Learning Journey</h3>
+                    <p>Google's cybersecurity certification program sparked an unexpected journey into Linux, programming, AI, web publishing, and eventually building my own learning lab.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-hybrid">Cybersecurity</span>
+                        <span class="tool-tag track-hybrid">Linux & CLI</span>
+                        <span class="tool-tag track-hybrid">AI-Assisted development</span>
+                        <span class="tool-tag track-hybrid">Continuous Learning</span>
+                    </div>
+                    <a href="CyberProjects.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 8. eLearning (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/818CF8/FFFFFF?text=eLearning" alt="eLearning" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>eLearning/LMS Content</h3>
+                    <p>An overview of several eLearning/LMS projects I created for a former employer, with an emphasis on multimedia creation. Content includes: Office 365 training, IT onboarding and Agile training.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">LMS</span>
+                        <span class="tool-tag track-ld">Video Editing</span>
+                        <span class="tool-tag track-ld">eLearning</span>
+                        <span class="tool-tag track-ld">Articulate 360</span>
+                    </div>
+                    <a href="eLearning" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 9. Video editing training (L&D) -->
+                <article class="project-card" data-category="ld">
+                    <img src="https://placehold.co/400x250/818CF8/FFFFFF?text=Video+Editor+training" alt="Video Editor training" class="card-thumb">
+                    <div class="card-category">L&D</div>
+                    <h3>Instructional Designer Video Editing Training</h3>
+                    <p>I designed and facilitated a hands-on training program for a team of instructional designers focused on building video editing skills for corporate L&D.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-ld">Instructional Design</span>
+                        <span class="tool-tag track-ld">Video Editing</span>
+                        <span class="tool-tag track-ld">Facilitation</span>
+                        <span class="tool-tag track-ld">Camtasia</span>
+                    </div>
+                    <a href="camtasia.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 10. ADOproject (IT & Cybersecurity) -->
+                <article class="project-card" data-category="it">
+                    <img src="https://placehold.co/400x250/3B82F6/FFFFFF?text=Process+Innovation" alt="Innovation" class="card-thumb">
+                    <div class="card-category">IT & Cybersecurity</div>
+                    <h3>From Idea to Adoption</h3>
+                    <p>Led a cross-functional initiative to replace an existing work-management platform with Azure DevOps, using Power Automate and AI-assisted problem-solving to improve capacity planning, streamline workflows, reduce costs, and drive adoption across multiple teams.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-it">Azure DevOps</span>
+                        <span class="tool-tag track-it">Power Automate</span>
+                        <span class="tool-tag track-it">AI-Assisted Learning</span>
+                        <span class="tool-tag track-it">Process Improvement</span>
+                    </div>
+                    <a href="ADOproject.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 11. SIEM dashboard (IT & Cybersecurity + Applied Tech Lab) -->
+                <article class="project-card" data-category="it lab">
+                    <img src="https://placehold.co/400x250/3B82F6/FFFFFF?text=SIEM+dashboard" alt="SIEM dashboard" class="card-thumb">
+                    <div class="card-category">IT & Cybersecurity • Applied Tech Lab</div>
+                    <h3>Self-hosting a Cybersecurity Dashboard</h3>
+                    <p>I learned how to integrate and self-host a SIEM dashboard to help me practice cybersecurity concepts and monitor my home network and technology testing lab. Included integration virtual machines and AI-assisted vibe-coding.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-hybrid">Cybersecurity</span>
+                        <span class="tool-tag track-hybrid">SIEM</span>
+                        <span class="tool-tag track-hybrid">Virtualization</span>
+                        <span class="tool-tag track-hybrid">Server Management</span>
+                    </div>
+                    <a href="Wazuh.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 12. Video game (Applied Tech Lab) -->
+                <article class="project-card" data-category="lab">
+                    <img src="https://placehold.co/400x250/C4B5FD/FFFFFF?text=Creative+Coding" alt="Creative Coding" class="card-thumb">
+                    <div class="card-category">Applied Tech Lab</div>
+                    <h3>Building a Video Game</h3>
+                    <p>Curious whether I could build my own video game, I used AI as a learning partner to develop a playable prototype through experimentation, iterative development, and hands-on problem-solving.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-lab">AI-Assisted Learning</span>
+                        <span class="tool-tag track-lab">Agile Development</span>
+                        <span class="tool-tag track-lab">Prototyping</span>
+                        <span class="tool-tag track-lab">Coding</span>
+                        <span class="tool-tag track-lab">Self-Directed Learning</span>
+                    </div>
+                    <a href="VideoGamePOC.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 13. Reclaim (IT & Cybersecurity + Applied Tech Lab) -->
+                <article class="project-card" data-category="it lab">
+                    <img src="https://placehold.co/400x250/3B82F6/FFFFFF?text=Cybersecurity" alt="Cybersecurity" class="card-thumb">
+                    <div class="card-category">IT & Cybersecurity • Applied Tech Lab</div>
+                    <h3>Created a Cybersecurity Laptop</h3>
+                    <p>Summarizes a project that included re-purposing a legacy laptop to serve as a high-security "clean room" for real-world forensic analysis and application of cybersecurity concepts. Highlights extensive use of AI as a technical advisor.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-hybrid">AI</span>
+                        <span class="tool-tag track-hybrid">Analysis</span>
+                        <span class="tool-tag track-hybrid">Linux</span>
+                        <span class="tool-tag track-hybrid">HTML</span>
+                        <span class="tool-tag track-hybrid">Sanitization</span>
+                        <span class="tool-tag track-hybrid">Forensics</span>
+                    </div>
+                    <a href="Reclaim.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 14. Chrome (IT & Cybersecurity + Applied Tech Lab) -->
+                <article class="project-card" data-category="it lab">
+                    <img src="https://placehold.co/400x250/C4B5FD/FFFFFF?text=Laptop+Re-Program" alt="Laptop Re-Program" class="card-thumb">
+                    <div class="card-category">IT & Cybersecurity • Applied Tech Lab</div>
+                    <h3>Chromebook Operating System Conversion</h3>
+                    <p>Using AI as a learner partner, especially in unfamiliar technicals areas (such as motherboard modifications), I successfully converted an end-of-life Chromebook to Linux.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-hybrid">Hardware modification</span>
+                        <span class="tool-tag track-hybrid">Linux Conversion</span>
+                        <span class="tool-tag track-hybrid">UEFI</span>
+                        <span class="tool-tag track-hybrid">AI</span>
+                    </div>
+                    <a href="Chrome.html" class="card-link">View Project →</a>
+                </article>
+
+                <!-- 15. Projects Lab0 (Applied Tech Lab) -->
+                <article class="project-card" data-category="lab">
+                    <img src="https://placehold.co/400x250/3B82F6/FFFFFF?text=Learning+Lab" alt="Learning Lab" class="card-thumb">
+                    <div class="card-category">Applied Tech Lab</div>
+                    <h3>Created a Home Learning Lab</h3>
+                    <p>A summary of how I used AI to create a home technology lab and enhance many of the projects highlighted in this portfolio. Demonstrates how I have fully integrated AI into my workflows.</p>
+                    <div class="card-tags">
+                        <span class="tool-tag track-lab">AI</span>
+                        <span class="tool-tag track-lab">Development</span>
+                        <span class="tool-tag track-lab">Virtualization</span>
+                        <span class="tool-tag track-lab">Research</span>
+                        <span class="tool-tag track-lab">Server Management</span>
+                    </div>
+                    <a href="ProjectsLab0.html" class="card-link">View Project →</a>
+                </article>
+
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                No projects match your current filter and search term. Try clearing the search box or switching to <strong>All Projects</strong>.
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="method-box">
+                <div class="about-layout">
+                    <img src="MeAtBC.jpeg" alt="Justin Cavanaugh" class="about-photo">
+                    <div>
+                        <h4>Background & Credentials</h4>
+                        <p>
+                            Hello! I'm Justin and this is my professional portfolio. I have spent most of my career in Learning & Development and Information Technology, with a master's degree in Curriculum Design & Instructional Effectiveness. My L&D experience spans multiple authoring tools and learning management systems, including multiple years as an LMS administrator. I enjoy producing and incorporating multimedia content, especially video editing, and am a passionate advocate for Agile methodologies.
+                        </p>
+                        <p>
+                            I hold multiple certifications related to Agile, L&D, AI, and cybersecurity, including Google's Cybersecurity Professional Certificate. This inspired me to deepen my research into network architecture, virtualization, web development, and server management — ultimately leading me to build a home testing lab.
+                        </p>
+                        <p style="margin-bottom: 0;">
+                            <em>Note:</em> Projects created as an employee are shared with permission and redacted as needed to remove proprietary information. Thank you for visiting!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Get In Touch!</h2>
+            <p>
+                I'm always open to new opportunities to learn and collaborate. Feel free to reach out!
+            </p>
+            <p>
+                Learn more about me <a href="https://www.linkedin.com/in/justin-cavanaugh-132932120/" target="_blank" rel="noopener noreferrer">on LinkedIn</a>!
+            </p>
+        </section>
+
+        <footer>
+            © 2026 Justin Cavanaugh. All rights reserved.
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const sidebarFilters = document.querySelectorAll('[data-sidebar-filter]');
+            const searchInput = document.getElementById('projectSearch');
+            const cards = document.querySelectorAll('.project-card');
+            const emptyState = document.getElementById('emptyState');
+            const trackDescription = document.getElementById('trackDescription');
+
+            const descriptions = {
+                all: 'Showing all <strong>15 unique projects</strong> in order across Learning & Development, IT & Cybersecurity, and Applied Tech Lab. Some cross-disciplinary builds appear under more than one track.',
+                ld: '<strong>L&D</strong> — Instructional design, enterprise training rollouts, LMS administration, digital badging, and multimedia authoring.',
+                it: '<strong>IT & Cybersecurity</strong> — Process automation, Azure DevOps, security monitoring, Linux forensics, and hardware/OS conversion.',
+                lab: '<strong>Applied Tech Lab</strong> — Self-directed R&D where I test new tools, self-host enterprise platforms, and prototype technical solutions to strengthen my L&D and IT practice.'
+            };
+
+            let activeCategory = 'all';
+
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const cats = card.getAttribute('data-category').split(' ');
+                    const text = card.textContent.toLowerCase();
+                    const matchesCategory = (activeCategory === 'all' || cats.includes(activeCategory));
+                    const matchesSearch = (!query || text.includes(query));
+
+                    if (matchesCategory && matchesSearch) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            function setCategory(category) {
+                activeCategory = category;
+                buttons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-filter') === category);
+                });
+                trackDescription.innerHTML = descriptions[category] || descriptions.all;
+                applyFilters();
+            }
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => setCategory(btn.getAttribute('data-filter')));
+            });
+
+            sidebarFilters.forEach(link => {
+                link.addEventListener('click', () => setCategory(link.getAttribute('data-sidebar-filter')));
+            });
+
+            searchInput.addEventListener('input', applyFilters);
+        })();
+    </script>
+
+</body>
+</html>
