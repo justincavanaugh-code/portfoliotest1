@@ -75,6 +75,92 @@
             margin: 10px 0;
         }
 
+        /* Portfolio Media & Captions */
+        figure.media-card {
+            margin: 20px 0;
+            background: #fff;
+            border: 1px solid #dce3e8;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        figure.media-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            cursor: zoom-in;
+        }
+        figcaption {
+            padding: 10px 14px;
+            font-size: 0.9em;
+            color: #555;
+            background: #f9fbfc;
+            border-top: 1px solid #eef2f5;
+            font-style: normal;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .media-grid figure.media-card {
+            margin: 0;
+        }
+        .media-grid-gamification {
+            grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+            align-items: start;
+        }
+        figure.media-card--mobile img {
+            max-height: 520px;
+            object-fit: contain;
+            background: #f4f7f6;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .lightbox.is-open {
+            display: flex;
+        }
+        .lightbox-inner {
+            max-width: 1100px;
+            width: 100%;
+            text-align: center;
+        }
+        .lightbox-inner img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 6px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+        .lightbox-caption {
+            color: #e2e8f0;
+            margin-top: 12px;
+            font-size: 0.95em;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            font-size: 1.5rem;
+            line-height: 1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
         /* MOBILE FIX */
         @media (max-width: 768px) {
             body { display: block; }
@@ -83,6 +169,13 @@
             .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
             img, video { max-width: 100%; height: auto; }
             pre { overflow-x: auto; }
+            .media-grid,
+            .media-grid-gamification {
+                grid-template-columns: 1fr;
+            }
+            figure.media-card--mobile img {
+                max-height: none;
+            }
         }
     </style>
 </head>
@@ -114,6 +207,10 @@
         <section id="summary">
             <h2 class="section-title">Executive Summary</h2>
             <p>I successfully self-hosted a Moodle LMS instance within a private home technology lab, executing a true end-to-end deployment lifecycle. By engineering a virtual machine environment using Linux/Ubuntu Server hosted on Windows VMware, I established a robust sandbox for testing enterprise-grade educational technology. This project demonstrates a holistic approach to digital learning—managing server-side stability, LMS configuration, pedagogical tool integration, and rigorous quality assurance testing.</p>
+            <figure class="media-card">
+                <img src="images/LMS.jpg" alt="Moodle VMWare course catalog showing demo courses for Active Presenter, Camtasia, Gamification, UI Changes, Badging, Leaderboard, H5P, Lumi, and SCORM">
+                <figcaption>Moodle course catalog featuring dedicated test and demo courses for authoring tools, badges, themes, and gamification.</figcaption>
+            </figure>
         </section>
 
         <section id="administration">
@@ -121,12 +218,30 @@
             <div class="method-box">
                 <h4>1. Multi-Role User Governance</h4>
                 <p>Designed a comprehensive user hierarchy (Admin, Teacher, Student) and performed "Role Testing" to validate that permissions and data privacy were optimized for each stakeholder.</p>
+                <figure class="media-card">
+                    <img src="images/AdminRoles.png" alt="Moodle Site administration Manage roles table displaying Manager, Course creator, Teacher, Non-editing teacher, Student, Guest, and Authenticated user roles">
+                    <figcaption>Site administration role matrix used to verify permissions and access boundaries across user tiers.</figcaption>
+                </figure>
 
                 <h4>2. Course Development & Gamification</h4>
                 <p>Launched original digital courses with structured learning paths. I engineered a leaderboard and a Digital Badging system to incentivize progress, creating a verifiable credentialing ecosystem.</p>
+                <div class="media-grid media-grid-gamification">
+                    <figure class="media-card">
+                        <img src="images/AdminLeaderboard.jpg" alt="Level up! admin leaderboard displaying participant ranks, levels, XP totals, and progress bars">
+                        <figcaption>Admin view of the Level Up! leaderboard tracking ranks, levels, XP totals, and progress.</figcaption>
+                    </figure>
+                    <figure class="media-card media-card--mobile">
+                        <img src="images/Level UpStudent.jpg" alt="Student mobile view of Level up! showing Level 10, 1,604 XP, ranking, and recent rewards">
+                        <figcaption>Learner view of Level Up! showing level progression, ranking, and recent XP rewards.</figcaption>
+                    </figure>
+                </div>
 
                 <h4>3. Plugin Integration</h4>
                 <p>Identified and configured community plugins to extend Moodle’s core functionality, conducting compatibility testing for advanced grading and interactive content.</p>
+                <figure class="media-card">
+                    <img src="images/AdminPlugins.jpg" alt="Moodle Plugins overview page showing 446 total plugins, 7 additional plugins, and activity module statuses">
+                    <figcaption>Plugins overview confirming core and additional plugin versions, availability, and update checks.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -141,12 +256,20 @@
             </div>
 
             <p>I executed advanced hardware scaling, including resizing virtual disks and manual server-side performance tuning to ensure high-availability service delivery.</p>
+            <figure class="media-card">
+                <img src="images/MoodleVM.jpg" alt="VMware Workstation showing the Moodle 4.3.12 virtual machine allocated with 8 GB memory, 4 processors, and a 40 GB SCSI hard disk">
+                <figcaption>VMware Workstation configuration for the Moodle 4.3.12 VM (8 GB RAM, 4 vCPUs, 40 GB SCSI disk) alongside the Wazuh lab VM.</figcaption>
+            </figure>
         </section>
 
         <section id="challenges">
             <h2 class="section-title">Authoring & Interoperability</h2>
             <div class="case-study">
                 <p>To ensure a seamless learner journey, I used the platform to test and publish content created with a variety of industry-standard tools, including <strong>H5P, SCORM, Adobe Captivate, Camtasia, Lumi,</strong> and <strong>ActivePresenter</strong>.</p>
+                <figure class="media-card">
+                    <img src="images/LMS.jpg" alt="Course catalog cards highlighting Active Presenter demo, Camtasia Demo, H5P Demo, Lumi Demo, and Captivate SCORM Demo">
+                    <figcaption>Sandbox courses mapped to each authoring format for end-to-end packaging and playback validation.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -164,6 +287,46 @@
             <p>By managing the entire lifecycle of this Moodle instance—from the command line to the course dashboard—I have developed a unique ability to ensure that technical stability always serves the ultimate goal of effective instructional delivery.</p>
         </section>
     </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
+        <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+        <div class="lightbox-inner">
+            <img src="" alt="">
+            <p class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('img');
+            const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+            const closeBtn = lightbox.querySelector('.lightbox-close');
+
+            document.querySelectorAll('figure.media-card img').forEach((img) => {
+                img.addEventListener('click', () => {
+                    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+                    lightboxImg.src = img.currentSrc || img.src;
+                    lightboxImg.alt = img.alt;
+                    lightboxCaption.textContent = caption;
+                    lightbox.classList.add('is-open');
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('is-open');
+                lightboxImg.src = '';
+            }
+
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+            });
+        })();
+    </script>
 
 </body>
 </html>
