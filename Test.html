@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Self-Hosted LMS Home Lab | Justin Cavanaugh Portfolio</title>
-    <link rel="stylesheet" href="style.css"> 
+    <title>[Test Page] | Justin Cavanaugh Portfolio</title>
     <style>
+        /* CSS maintained from model page for visual consistency */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
@@ -75,107 +75,28 @@
             margin: 10px 0;
         }
 
-        /* Portfolio Media & Captions */
-        figure.media-card {
-            margin: 20px 0;
-            background: #fff;
-            border: 1px solid #dce3e8;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        }
-        figure.media-card img {
-            display: block;
-            width: 100%;
-            height: auto;
-            cursor: zoom-in;
-        }
-        figcaption {
-            padding: 10px 14px;
-            font-size: 0.9em;
-            color: #555;
-            background: #f9fbfc;
-            border-top: 1px solid #eef2f5;
-            font-style: normal;
-        }
-        .media-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin: 20px 0;
-        }
-        .media-grid figure.media-card {
-            margin: 0;
-        }
-        .media-grid-gamification {
-            grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-            align-items: start;
-        }
-        figure.media-card--mobile img {
-            max-height: 520px;
-            object-fit: contain;
-            background: #f4f7f6;
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.88);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-        .lightbox.is-open {
-            display: flex;
-        }
-        .lightbox-inner {
-            max-width: 1100px;
-            width: 100%;
-            text-align: center;
-        }
-        .lightbox-inner img {
-            max-width: 100%;
-            max-height: 82vh;
-            border-radius: 6px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
-        .lightbox-caption {
-            color: #e2e8f0;
-            margin-top: 12px;
-            font-size: 0.95em;
-        }
-        .lightbox-close {
-            position: fixed;
-            top: 18px;
-            right: 24px;
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #fff;
-            font-size: 1.5rem;
-            line-height: 1;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
         /* MOBILE FIX */
         @media (max-width: 768px) {
             body { display: block; }
-            .sidebar { position: static; width: auto; height: auto; }
-            .sidebar a { display: inline-block; margin: 8px 15px 8px 0; }
-            .main-content { margin-left: 0; padding: 20px; overflow-wrap: break-word; }
+
+            .sidebar {
+                position: static;
+                width: auto;
+                height: auto;
+            }
+            .sidebar a {
+                display: inline-block;
+                margin: 8px 15px 8px 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                overflow-wrap: break-word;
+            }
+
             img, video { max-width: 100%; height: auto; }
             pre { overflow-x: auto; }
-            .media-grid,
-            .media-grid-gamification {
-                grid-template-columns: 1fr;
-            }
-            figure.media-card--mobile img {
-                max-height: none;
-            }
         }
     </style>
 </head>
@@ -185,148 +106,267 @@
         <h2>Portfolio</h2>
         <a href="index.html">← Back to Projects</a>
         <hr>
-        <a href="#summary">Executive Summary</a>
-        <a href="#administration">LMS Administration</a>
-        <a href="#infrastructure">Technical Infrastructure</a>
-        <a href="#competencies">Core Competencies</a>
-        <a href="#outcome">Project Outcome</a>
+        <a href="#overview">Overview</a>
+        <a href="#technical-details">Technical Details</a>
+        <a href="#challenges">Challenges & Solutions</a>
+        <a href="#outcomes">Outcomes</a>
     </nav>
 
     <main class="main-content">
         <header class="project-header">
-            <h1>Self-Hosting a Learning Management System in My Home Technology Lab</h1>
-            <p><strong>Role:</strong> LMS Administrator & Network/Systems Engineer</p>
+            <h1>[Project Title]</h1>
+            <p><strong>Role:</strong> [Your Role, e.g., Lead Developer]</p>
             <p><strong>Tools:</strong> 
-                <span class="tool-tag">Moodle</span>
-                <span class="tool-tag">Ubuntu Server</span>
-                <span class="tool-tag">LAMP Stack</span>
-                <span class="tool-tag">LMS Admin</span>
+                <span class="tool-tag">[Tool 1]</span>
+                <span class="tool-tag">[Tool 2]</span>
+                <span class="tool-tag">[Tool 3]</span>
             </p>
         </header>
 
-        <section id="summary">
-            <h2 class="section-title">Executive Summary</h2>
-            <p>I successfully self-hosted a Moodle LMS instance within a private home technology lab, executing a true end-to-end deployment lifecycle. By engineering a virtual machine environment using Linux/Ubuntu Server hosted on Windows VMware, I established a robust sandbox for testing enterprise-grade educational technology. This project demonstrates a holistic approach to digital learning—managing server-side stability, LMS configuration, pedagogical tool integration, and rigorous quality assurance testing.</p>
-            <figure class="media-card">
-                <img src="images/LMS.jpg" alt="Moodle VMWare course catalog showing demo courses for Active Presenter, Camtasia, Gamification, UI Changes, Badging, Leaderboard, H5P, Lumi, and SCORM">
-                <figcaption>Moodle course catalog featuring dedicated test and demo courses for authoring tools, badges, themes, and gamification.</figcaption>
-            </figure>
+        <section id="overview">
+            <h2 class="section-title">Project Overview</h2>
+            <p>[Briefly describe the purpose of this project and the core problem it solves.]</p>
         </section>
 
-        <section id="administration">
-            <h2 class="section-title">Platform Administration & Instructional Design</h2>
-            <div class="method-box">
-                <h4>1. Multi-Role User Governance</h4>
-                <p>Designed a comprehensive user hierarchy (Admin, Teacher, Student) and performed "Role Testing" to validate that permissions and data privacy were optimized for each stakeholder.</p>
-                <figure class="media-card">
-                    <img src="images/AdminRoles.png" alt="Moodle Site administration Manage roles table displaying Manager, Course creator, Teacher, Non-editing teacher, Student, Guest, and Authenticated user roles">
-                    <figcaption>Site administration role matrix used to verify permissions and access boundaries across user tiers.</figcaption>
-                </figure>
+<!-- Lightbox CSS -->
+<style>
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .lightbox-overlay.active {
+    display: flex;
+  }
+  .lightbox-overlay img {
+    max-width: 90%; max-height: 90%;
+    border-radius: 6px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 20px; right: 30px;
+    font-size: 2.5em;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1;
+  }
+  .lightbox-close:hover { color: #ccc; }
+  figure img { cursor: pointer; }
+</style>
 
-                <h4>2. Course Development & Gamification</h4>
-                <p>Launched original digital courses with structured learning paths. I engineered a leaderboard and a Digital Badging system to incentivize progress, creating a verifiable credentialing ecosystem.</p>
-                <div class="media-grid media-grid-gamification">
-                    <figure class="media-card">
-                        <img src="images/AdminLeaderboard.jpg" alt="Level up! admin leaderboard displaying participant ranks, levels, XP totals, and progress bars">
-                        <figcaption>Admin view of the Level Up! leaderboard tracking ranks, levels, XP totals, and progress.</figcaption>
-                    </figure>
-                    <figure class="media-card media-card--mobile">
-                        <img src="images/Level UpStudent.jpg" alt="Student mobile view of Level up! showing Level 10, 1,604 XP, ranking, and recent rewards">
-                        <figcaption>Learner view of Level Up! showing level progression, ranking, and recent XP rewards.</figcaption>
-                    </figure>
-                </div>
+<!-- Image with caption -->
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="images/WazuhBlueLogin.jpg" alt="Wazuh Screenshot" style="width: 100%; max-width: 700px;" onclick="document.getElementById('lightbox').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">SIEM dashboard running in home lab environment — click to expand</figcaption>
+</figure>
 
-                <h4>3. Plugin Integration</h4>
-                <p>Identified and configured community plugins to extend Moodle’s core functionality, conducting compatibility testing for advanced grading and interactive content.</p>
-                <figure class="media-card">
-                    <img src="images/AdminPlugins.jpg" alt="Moodle Plugins overview page showing 446 total plugins, 7 additional plugins, and activity module statuses">
-                    <figcaption>Plugins overview confirming core and additional plugin versions, availability, and update checks.</figcaption>
-                </figure>
-            </div>
+<!-- Image with caption -->
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="images/AIsnip.png" alt="Test" style="width: 100%; max-width: 700px;" onclick="document.getElementById('lightbox').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">Test.</figcaption>
+</figure>
+
+        images/AIsnip.png
+
+<!-- Lightbox Overlay -->
+<div id="lightbox" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">&times;</span>
+  <img src="images/WazuhBlueLogin.jpg" alt="SIEM login page">
+</div>
+
+               <section id="overview">
+            <h2 class="section-title">Test section</h2>
+            <p>[Briefly describe the purpose of this project and the core problem it solves.]</p>
         </section>
 
-        <section id="infrastructure">
-            <h2 class="section-title">Technical Infrastructure & Systems Engineering</h2>
-            <p>Managing the "under-the-hood" requirements to keep the LMS online involved full-stack orchestration:</p>
+<!-- Lightbox CSS -->
+<style>
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .lightbox-overlay.active {
+    display: flex;
+  }
+  .lightbox-overlay img {
+    max-width: 90%; max-height: 90%;
+    border-radius: 6px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 20px; right: 30px;
+    font-size: 2.5em;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1;
+  }
+  .lightbox-close:hover { color: #ccc; }
+  figure img { cursor: pointer; }
+</style>
+
+<!-- Image with caption -->
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="images/WazuhOverview.jpg" alt="Wazuh Overview screen" style="width: 100%; max-width: 700px;" onclick="document.getElementById('lightbox').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">The Wazuh overview dasbboard — click to expand</figcaption>
+</figure>
+
+<!-- Lightbox Overlay -->
+<div id="lightbox" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('active')">&times;</span>
+  <img src="images/WazuhOverview.jpg" alt="Wazuh Overview dashboard">
+</div>
+
+        <section id="technical-details">
+            <h2 class="section-title">Technical Implementation</h2>
+            <p>[Describe your workflow or the architecture of the project.]</p>
             
             <div class="terminal-text">
-                [Task] Provisioning LAMP Stack (Linux, Apache, MariaDB, PHP) <br>
-                [Task] Extending LVM partitions for storage scaling <br>
-                [Debug] Resolving PHP 8.3 / Moodle 4.3 versioning mismatch via XML logic <br>
+                [Status] Initializing system... <br>
+                [Output] Code execution successful.
             </div>
 
-            <p>I executed advanced hardware scaling, including resizing virtual disks and manual server-side performance tuning to ensure high-availability service delivery.</p>
-            <figure class="media-card">
-                <img src="images/MoodleVM.jpg" alt="VMware Workstation showing the Moodle 4.3.12 virtual machine allocated with 8 GB memory, 4 processors, and a 40 GB SCSI hard disk">
-                <figcaption>VMware Workstation configuration for the Moodle 4.3.12 VM (8 GB RAM, 4 vCPUs, 40 GB SCSI disk) alongside the Wazuh lab VM.</figcaption>
-            </figure>
+            <div class="method-box">
+                <h4>Phase 1: [Phase Name]</h4>
+                <p>[Detail about this specific phase of the project.]</p>
+
+               <figure style="text-align: center; margin: 20px 0 0 0;">
+  <img src="images/AdminRoles.png" alt="Moodle Role Permissions" 
+    style="width: 100%; max-width: 700px; border-radius: 4px; border: 1px solid #ddd;"
+    onclick="document.getElementById('lightbox-roles').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: #666; margin-top: 6px;">
+    Admin view of Moodle's role hierarchy and permission structure — click to expand
+  </figcaption>
+</figure>
+
+<!-- Lightbox for AdminRoles -->
+<div id="lightbox-roles" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-roles').classList.remove('active')">&times;</span>
+  <img src="images/AdminRoles.png" alt="Moodle Role Permissions Full Screen">
+</div>
+
+                <h4>Phase 2: [Phase Name]</h4>
+                <p>[Detail about this specific phase of the project.]</p>
+
+            <!-- Text + Portrait row -->
+<div style="display: flex; gap: 20px; margin: 20px 0 0 0; flex-wrap: wrap; align-items: flex-start;">
+
+  <div style="flex: 1; min-width: 250px;">
+    
+    <p>Placeholder text.</p>
+
+<h4>Phase 3: [Placeholder]</h4>
+<p>[Detail about this specific phase of the project.]</p>
+<figure style="text-align: center; margin: 20px 0 0 0;">
+  <img src="images/CVE0.jpg" alt="Redacted CVE example"
+    style="width: 100%; max-width: 700px; border-radius: 4px; border: 1px solid #ddd;"
+    onclick="document.getElementById('lightbox-plugins').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: #666; margin-top: 6px;">
+    Redacted example of an actual corrected CVE — click to expand
+  </figcaption>
+</figure>
+
+<!-- Lightbox for AdminPlugins -->
+<div id="lightbox-plugins" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-plugins').classList.remove('active')">&times;</span>
+  <img src="images/CVE0.jpg" alt="Redacted CVE example">
+</div>
+                
         </section>
 
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="images/VulnerabilityDetection0.jpg" alt="Vulnerability Detection dashboard"
+    style="width: 100%; max-width: 700px;"
+    onclick="document.getElementById('lightbox-vm').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">
+    Vulnerability Dashboard — click to expand
+  </figcaption>
+</figure>
+
+<!-- Lightbox for MoodleVM -->
+<div id="lightbox-vm" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-vm').classList.remove('active')">&times;</span>
+  <img src="images/VulnerabilityDetection0.jpg" alt="Vulnerability Detection dashboard">
+</div>
+        
         <section id="challenges">
-            <h2 class="section-title">Authoring & Interoperability</h2>
+            <h2 class="section-title">Key Challenge</h2>
             <div class="case-study">
-                <p>To ensure a seamless learner journey, I used the platform to test and publish content created with a variety of industry-standard tools, including <strong>H5P, SCORM, Adobe Captivate, Camtasia, Lumi,</strong> and <strong>ActivePresenter</strong>.</p>
-                <figure class="media-card">
-                    <img src="images/LMS.jpg" alt="Course catalog cards highlighting Active Presenter demo, Camtasia Demo, H5P Demo, Lumi Demo, and Captivate SCORM Demo">
-                    <figcaption>Sandbox courses mapped to each authoring format for end-to-end packaging and playback validation.</figcaption>
-                </figure>
+                <p><strong>The Hurdle:</strong> [Describe a specific problem you encountered.]</p>
+                <p><strong>The Fix:</strong> [Describe how you overcame it and what you learned.]</p>
             </div>
         </section>
 
-        <section id="competencies">
-            <h2 class="section-title">Core Competencies</h2>
-            <ul>
-                <li><strong>LMS Governance:</strong> Mastery of site administration, user enrollment, and plugin lifecycles.</li>
-                <li><strong>Technical Problem Solving:</strong> Navigating complex backend environment logic and database schemas.</li>
-                <li><strong>UX/UI Validation:</strong> Commitment to testing the learner's journey across multiple roles.</li>
-            </ul>
-        </section>
+<figure style="text-align: center; margin: 20px 0;">
+  <img src="images/WazuhVM.jpg" alt="Wazuh Virtual Machine"
+    style="width: 100%; max-width: 700px;"
+    onclick="document.getElementById('lightbox-vm').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">
+    VMWare settings for the Wazuh virtual machine — click to expand
+  </figcaption>
+</figure>
 
-        <section id="outcome">
-            <h2 class="section-title">Outcome</h2>
-            <p>By managing the entire lifecycle of this Moodle instance—from the command line to the course dashboard—I have developed a unique ability to ensure that technical stability always serves the ultimate goal of effective instructional delivery.</p>
+<!-- Lightbox for MoodleVM -->
+<div id="lightbox-vm" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-vm').classList.remove('active')">&times;</span>
+  <img src="images/WazuhVM.jpg" alt="Virtual Machine for Wazuh">
+</div>
+        
+        <section id="outcomes">
+            <h2 class="section-title">Outcomes & Skills</h2>
+            <ul>
+                <li><strong>[Skill 1]:</strong> [Description of application.]</li>
+                <li><strong>[Skill 2]:</strong> [Description of application.]</li>
+            </ul>
+
+ <figure style="text-align: center; margin: 20px 0;">
+  <img src="images/ConfigAssess.jpg" alt="Configuration Assessment screen"
+    style="width: 100%; max-width: 700px;"
+    onclick="document.getElementById('lightbox-vm').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">
+    Configuration Assessment screen — click to expand
+  </figcaption>
+</figure>
+
+<!-- Lightbox for MoodleVM -->
+<div id="lightbox-vm" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-vm').classList.remove('active')">&times;</span>
+  <img src="images/ConfigAssess.jpg" alt="Configuration Assessment screen">
+</div>           
+
+            <p><strong>Final Result:</strong> [Summarize the success of the project.]</p>
+
+            <figure style="text-align: center; margin: 20px 0;">
+  <img src="images/WazuhAgents.jpg" alt="Wazuh Agents overview"
+    style="width: 100%; max-width: 700px;"
+    onclick="document.getElementById('lightbox-vm').classList.add('active')">
+  <figcaption style="font-size: 0.85em; color: gray; margin-top: 6px;">
+    Wazuh agents overview dashboard — click to expand
+  </figcaption>
+</figure>
+
+<!-- Lightbox for MoodleVM -->
+<div id="lightbox-vm" class="lightbox-overlay" onclick="this.classList.remove('active')">
+  <span class="lightbox-close" onclick="document.getElementById('lightbox-vm').classList.remove('active')">&times;</span>
+  <img src="images/WazuhAgents.jpg" alt="Wazuh Agents overview">
+</div>
+            
         </section>
     </main>
-
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
-        <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
-        <div class="lightbox-inner">
-            <img src="" alt="">
-            <p class="lightbox-caption"></p>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = lightbox.querySelector('img');
-            const lightboxCaption = lightbox.querySelector('.lightbox-caption');
-            const closeBtn = lightbox.querySelector('.lightbox-close');
-
-            document.querySelectorAll('figure.media-card img').forEach((img) => {
-                img.addEventListener('click', () => {
-                    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
-                    lightboxImg.src = img.currentSrc || img.src;
-                    lightboxImg.alt = img.alt;
-                    lightboxCaption.textContent = caption;
-                    lightbox.classList.add('is-open');
-                });
-            });
-
-            function closeLightbox() {
-                lightbox.classList.remove('is-open');
-                lightboxImg.src = '';
-            }
-
-            closeBtn.addEventListener('click', closeLightbox);
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) closeLightbox();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
-            });
-        })();
-    </script>
 
 </body>
 </html>
